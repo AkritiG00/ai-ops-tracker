@@ -43,14 +43,14 @@ STARTER_LABELS = [
 
 # Keyword baseline for the sample causes: short theme words, lowercase.
 SAMPLE_KEYWORDS = {
-    "Payment gateway error": ["payment", "gateway", "upi", "checkout", "debited", "deducted", "declined"],
-    "System outage": ["down", "not loading", "server error", "unavailable", "maintenance", "nothing works"],
-    "Process not followed": ["skipped", "step", "resubmit", "approval", "not raised", "on hold"],
-    "Customer data error": ["address", "kyc", "spelled", "phone number", "otp", "pin code", "records"],
-    "Staff shortage": ["nobody", "no one", "agents are busy", "only one person", "team is short", "waited"],
-    "Courier failure": ["courier", "parcel", "package", "delivery partner", "hub", "delivered"],
-    "Wrong information given": ["quoted", "different answers", "told it would", "wrong form", "advised"],
-    "Faulty product batch": ["stopped working", "damaged", "overheats", "defect", "replacement"],
+    "Payment gateway error": ["pay", "charged", "transaction", "transfer", "amount", "money", "refund", "receipt"],
+    "System outage": ["app", "site", "portal", "login", "crash", "not working", "unavailable", "load", "froze"],
+    "Process not followed": ["form", "procedure", "escalat", "resolved", "acknowledg", "verification", "signature", "logged"],
+    "Customer data error": ["address", "surname", "name", "number", "details", "records", "date of birth", "email"],
+    "Staff shortage": ["line", "on hold", "wait", "counter", "desk", "short of", "overloaded", "nobody"],
+    "Courier failure": ["delivery", "parcel", "tracking", "shipment", "package", "courier", "transit", "rider"],
+    "Wrong information given": ["told", "said", "different", "assured", "instructions", "brochure", "wrong department"],
+    "Faulty product batch": ["broke", "crack", "battery", "hot", "fault", "charging", "noise", "flicker", "loose"],
 }
 
 

@@ -187,7 +187,7 @@ The app runs as one Streamlit server process shared by all visitors; each visito
 - An interviewer sees all three views on sample data within 1 minute of opening the link, with no setup.
 - The author answers "how does it decide late / repeat / what the summary says?" without notes.
 - Cause labels agree with the author's hand labels on at least 80% of 100 Sample B rows, and beat the keyword baseline. (If not reached, the README reports the actual figure.)
-  Amendment (Phase 3): this criterion applies to a real public dataset with free-text narratives. On the synthetic sample (32 template sentences) the keyword baseline already scores 100%, so the sample's score is only a sanity check.
+  Amendment (Phase 3): this criterion applies to a real public dataset with free-text narratives. The synthetic sample was reworked on 2027-01-01 (about 120 core sentences, mixed openings, closings and side remarks): keyword rules score about 50% on it and blind reads by a fresh reviewer 94–98%, so it now leaves room for AI tagging to show a difference, but its score is still only a sanity check.
 - A second, different public dataset loads with only column mapping changed, and each view it has data for works.
 
 ## 14. Open questions
