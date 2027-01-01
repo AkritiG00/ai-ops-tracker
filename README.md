@@ -45,4 +45,4 @@ Designed with the [Elephant-Goldfish Model](https://github.com/google/elephant-g
 
 ## Author
 
-Akriti Gautam
+Akriti
