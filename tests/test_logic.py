@@ -361,3 +361,15 @@ def test_sample_file_sanity():
     table, _ = logic.location_repeats(clean, logic.default_as_of(clean).normalize() + pd.Timedelta(hours=23, minutes=59, seconds=59))
     assert (table.loc[0, "category"], table.loc[0, "location"]) == ("Delivery delay", "Harbour")
     assert len(table) <= 5
+
+
+def test_root_cause_labels_align_by_item_id():
+    # tags are keyed by item_id; rows keep the file's own index, which may differ from item order
+    raw = pd.DataFrame({"id": ["b", "a", "c"], "created": ["2026-12-01"] * 3, "closed": [""] * 3, "cat": ["X"] * 3})
+    clean, _ = logic.prepare(raw, MAP)
+    tags = pd.Series({"a": "Courier failure", "b": "Staff shortage"})
+    labels = clean["item_id"].map(tags)
+    out = logic.download_frame(raw, clean.index, {"root_cause_label": labels})
+    by_id = out.set_index("id")["root_cause_label"]
+    assert by_id["b"] == "Staff shortage" and by_id["a"] == "Courier failure"
+    assert pd.isna(by_id["c"])

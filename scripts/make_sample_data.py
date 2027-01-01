@@ -1,6 +1,7 @@
 """Generate the synthetic sample file data/sample_service_desk.csv.
 
-A fictional multi-branch customer service desk. Every value is made up by this script
+A fictional multi-branch customer service desk. Also writes data/sample_true_causes.csv,
+the cause each description was generated from (used to sanity-check cause tagging). Every value is made up by this script
 (seed 42), so the same file is produced on every run. Run from the repo root:
 
     python scripts/make_sample_data.py
@@ -122,6 +123,7 @@ def make(rng: np.random.Generator) -> pd.DataFrame:
             "issue_type": cat,
             "branch": branch,
             "description": text,
+            "true_cause": str(cause),
         })
 
     df = pd.DataFrame(rows).sort_values("opened_at", kind="stable").reset_index(drop=True)
@@ -132,6 +134,8 @@ def make(rng: np.random.Generator) -> pd.DataFrame:
 if __name__ == "__main__":
     out = Path(__file__).resolve().parents[1] / "data" / "sample_service_desk.csv"
     out.parent.mkdir(exist_ok=True)
-    df = make(np.random.default_rng(SEED))
-    df.to_csv(out, index=False)
-    print(f"Wrote {len(df)} rows to {out}; open share {(df['resolved_at'] == '').mean():.1%}")
+    full = make(np.random.default_rng(SEED))
+    full.drop(columns="true_cause").to_csv(out, index=False)
+    truth = out.parent / "sample_true_causes.csv"
+    full[["ticket_id", "true_cause"]].to_csv(truth, index=False)
+    print(f"Wrote {len(full)} rows to {out} and {truth.name}; open share {(full['resolved_at'] == '').mean():.1%}")

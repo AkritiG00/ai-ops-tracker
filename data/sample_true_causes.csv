@@ -1,0 +1,2041 @@
+ticket_id,true_cause
+T00001,System outage
+T00002,Staff shortage
+T00003,Wrong information given
+T00004,System outage
+T00005,System outage
+T00006,Courier failure
+T00007,Faulty product batch
+T00008,System outage
+T00009,Customer data error
+T00010,Staff shortage
+T00011,System outage
+T00012,Customer data error
+T00013,Payment gateway error
+T00014,Payment gateway error
+T00015,System outage
+T00016,Wrong information given
+T00017,Customer data error
+T00018,Staff shortage
+T00019,Wrong information given
+T00020,Wrong information given
+T00021,Wrong information given
+T00022,Customer data error
+T00023,Wrong information given
+T00024,Process not followed
+T00025,Faulty product batch
+T00026,Staff shortage
+T00027,Wrong information given
+T00028,Process not followed
+T00029,System outage
+T00030,Staff shortage
+T00031,Staff shortage
+T00032,Faulty product batch
+T00033,Customer data error
+T00034,Payment gateway error
+T00035,Faulty product batch
+T00036,System outage
+T00037,Payment gateway error
+T00038,System outage
+T00039,Courier failure
+T00040,Process not followed
+T00041,Courier failure
+T00042,System outage
+T00043,Process not followed
+T00044,Courier failure
+T00045,Process not followed
+T00046,Process not followed
+T00047,Staff shortage
+T00048,Process not followed
+T00049,Staff shortage
+T00050,Payment gateway error
+T00051,Staff shortage
+T00052,System outage
+T00053,Process not followed
+T00054,Faulty product batch
+T00055,Payment gateway error
+T00056,Wrong information given
+T00057,Faulty product batch
+T00058,Staff shortage
+T00059,Process not followed
+T00060,Payment gateway error
+T00061,Wrong information given
+T00062,Customer data error
+T00063,Faulty product batch
+T00064,Payment gateway error
+T00065,Payment gateway error
+T00066,Faulty product batch
+T00067,Process not followed
+T00068,Customer data error
+T00069,Customer data error
+T00070,System outage
+T00071,Staff shortage
+T00072,Process not followed
+T00073,Courier failure
+T00074,Courier failure
+T00075,System outage
+T00076,Staff shortage
+T00077,Process not followed
+T00078,Process not followed
+T00079,System outage
+T00080,System outage
+T00081,Wrong information given
+T00082,Payment gateway error
+T00083,Customer data error
+T00084,Staff shortage
+T00085,Courier failure
+T00086,Staff shortage
+T00087,Customer data error
+T00088,Process not followed
+T00089,Faulty product batch
+T00090,Faulty product batch
+T00091,Faulty product batch
+T00092,Courier failure
+T00093,Process not followed
+T00094,Faulty product batch
+T00095,Payment gateway error
+T00096,Wrong information given
+T00097,Process not followed
+T00098,Faulty product batch
+T00099,System outage
+T00100,Process not followed
+T00101,Payment gateway error
+T00102,System outage
+T00103,Faulty product batch
+T00104,System outage
+T00105,Faulty product batch
+T00106,Faulty product batch
+T00107,Process not followed
+T00108,Process not followed
+T00109,Payment gateway error
+T00110,Courier failure
+T00111,Process not followed
+T00112,Payment gateway error
+T00113,Process not followed
+T00114,Staff shortage
+T00115,Wrong information given
+T00116,Courier failure
+T00117,Process not followed
+T00118,Customer data error
+T00119,Process not followed
+T00120,Customer data error
+T00121,Courier failure
+T00122,System outage
+T00123,System outage
+T00124,Courier failure
+T00125,Customer data error
+T00126,System outage
+T00127,Wrong information given
+T00128,Wrong information given
+T00129,System outage
+T00130,Courier failure
+T00131,Process not followed
+T00132,Staff shortage
+T00133,Faulty product batch
+T00134,Staff shortage
+T00135,System outage
+T00136,Payment gateway error
+T00137,System outage
+T00138,Process not followed
+T00139,Customer data error
+T00140,Payment gateway error
+T00141,Process not followed
+T00142,System outage
+T00143,Courier failure
+T00144,Staff shortage
+T00145,Wrong information given
+T00146,Process not followed
+T00147,System outage
+T00148,Staff shortage
+T00149,Process not followed
+T00150,System outage
+T00151,Wrong information given
+T00152,Courier failure
+T00153,Faulty product batch
+T00154,System outage
+T00155,Staff shortage
+T00156,Payment gateway error
+T00157,Wrong information given
+T00158,System outage
+T00159,Courier failure
+T00160,Customer data error
+T00161,Wrong information given
+T00162,Staff shortage
+T00163,Payment gateway error
+T00164,Payment gateway error
+T00165,Process not followed
+T00166,System outage
+T00167,Faulty product batch
+T00168,Staff shortage
+T00169,Customer data error
+T00170,System outage
+T00171,Process not followed
+T00172,Process not followed
+T00173,Faulty product batch
+T00174,Customer data error
+T00175,Staff shortage
+T00176,System outage
+T00177,Process not followed
+T00178,Payment gateway error
+T00179,Courier failure
+T00180,Process not followed
+T00181,Process not followed
+T00182,System outage
+T00183,Wrong information given
+T00184,System outage
+T00185,Payment gateway error
+T00186,Wrong information given
+T00187,System outage
+T00188,Customer data error
+T00189,System outage
+T00190,System outage
+T00191,Process not followed
+T00192,Faulty product batch
+T00193,Faulty product batch
+T00194,Staff shortage
+T00195,Staff shortage
+T00196,Staff shortage
+T00197,Process not followed
+T00198,Wrong information given
+T00199,Faulty product batch
+T00200,System outage
+T00201,System outage
+T00202,Staff shortage
+T00203,Process not followed
+T00204,Payment gateway error
+T00205,Wrong information given
+T00206,Faulty product batch
+T00207,Payment gateway error
+T00208,Wrong information given
+T00209,Process not followed
+T00210,Wrong information given
+T00211,Payment gateway error
+T00212,Faulty product batch
+T00213,Wrong information given
+T00214,Customer data error
+T00215,Payment gateway error
+T00216,Wrong information given
+T00217,Faulty product batch
+T00218,System outage
+T00219,Faulty product batch
+T00220,Customer data error
+T00221,Staff shortage
+T00222,Staff shortage
+T00223,Staff shortage
+T00224,Customer data error
+T00225,System outage
+T00226,System outage
+T00227,Process not followed
+T00228,System outage
+T00229,Wrong information given
+T00230,Faulty product batch
+T00231,Process not followed
+T00232,Staff shortage
+T00233,Staff shortage
+T00234,System outage
+T00235,System outage
+T00236,System outage
+T00237,Process not followed
+T00238,Customer data error
+T00239,System outage
+T00240,System outage
+T00241,Staff shortage
+T00242,System outage
+T00243,System outage
+T00244,Wrong information given
+T00245,Process not followed
+T00246,Faulty product batch
+T00247,Process not followed
+T00248,Faulty product batch
+T00249,Wrong information given
+T00250,Process not followed
+T00251,Courier failure
+T00252,Staff shortage
+T00253,Faulty product batch
+T00254,Customer data error
+T00255,Staff shortage
+T00256,Staff shortage
+T00257,Faulty product batch
+T00258,Courier failure
+T00259,Process not followed
+T00260,Staff shortage
+T00261,Staff shortage
+T00262,Wrong information given
+T00263,Staff shortage
+T00264,Staff shortage
+T00265,Process not followed
+T00266,System outage
+T00267,Process not followed
+T00268,Staff shortage
+T00269,Process not followed
+T00270,System outage
+T00271,System outage
+T00272,Staff shortage
+T00273,Process not followed
+T00274,System outage
+T00275,Courier failure
+T00276,Process not followed
+T00277,Faulty product batch
+T00278,Customer data error
+T00279,Faulty product batch
+T00280,Customer data error
+T00281,Faulty product batch
+T00282,Customer data error
+T00283,System outage
+T00284,Wrong information given
+T00285,Staff shortage
+T00286,Wrong information given
+T00287,Payment gateway error
+T00288,Process not followed
+T00289,Staff shortage
+T00290,Process not followed
+T00291,System outage
+T00292,Courier failure
+T00293,Courier failure
+T00294,Faulty product batch
+T00295,Process not followed
+T00296,System outage
+T00297,Courier failure
+T00298,System outage
+T00299,Process not followed
+T00300,Process not followed
+T00301,Customer data error
+T00302,Staff shortage
+T00303,Process not followed
+T00304,System outage
+T00305,Process not followed
+T00306,Payment gateway error
+T00307,Wrong information given
+T00308,Process not followed
+T00309,Wrong information given
+T00310,Wrong information given
+T00311,Payment gateway error
+T00312,System outage
+T00313,Faulty product batch
+T00314,System outage
+T00315,Customer data error
+T00316,System outage
+T00317,Payment gateway error
+T00318,Process not followed
+T00319,Wrong information given
+T00320,System outage
+T00321,Process not followed
+T00322,Faulty product batch
+T00323,Staff shortage
+T00324,Process not followed
+T00325,Staff shortage
+T00326,System outage
+T00327,Payment gateway error
+T00328,Payment gateway error
+T00329,System outage
+T00330,Process not followed
+T00331,Faulty product batch
+T00332,Courier failure
+T00333,Customer data error
+T00334,Courier failure
+T00335,System outage
+T00336,System outage
+T00337,Courier failure
+T00338,Process not followed
+T00339,Wrong information given
+T00340,Process not followed
+T00341,Staff shortage
+T00342,System outage
+T00343,Staff shortage
+T00344,System outage
+T00345,Payment gateway error
+T00346,Payment gateway error
+T00347,Faulty product batch
+T00348,Staff shortage
+T00349,Courier failure
+T00350,Wrong information given
+T00351,Customer data error
+T00352,Process not followed
+T00353,Staff shortage
+T00354,System outage
+T00355,Payment gateway error
+T00356,Staff shortage
+T00357,Faulty product batch
+T00358,Courier failure
+T00359,Courier failure
+T00360,Courier failure
+T00361,Process not followed
+T00362,Staff shortage
+T00363,Payment gateway error
+T00364,Payment gateway error
+T00365,Process not followed
+T00366,Customer data error
+T00367,Staff shortage
+T00368,Faulty product batch
+T00369,Process not followed
+T00370,Wrong information given
+T00371,Customer data error
+T00372,Wrong information given
+T00373,Customer data error
+T00374,System outage
+T00375,Customer data error
+T00376,Faulty product batch
+T00377,Faulty product batch
+T00378,System outage
+T00379,Process not followed
+T00380,Process not followed
+T00381,Staff shortage
+T00382,Staff shortage
+T00383,Wrong information given
+T00384,Customer data error
+T00385,Customer data error
+T00386,Faulty product batch
+T00387,System outage
+T00388,System outage
+T00389,System outage
+T00390,Staff shortage
+T00391,Process not followed
+T00392,Staff shortage
+T00393,Customer data error
+T00394,Payment gateway error
+T00395,Faulty product batch
+T00396,Customer data error
+T00397,Process not followed
+T00398,Customer data error
+T00399,Wrong information given
+T00400,Courier failure
+T00401,Wrong information given
+T00402,Staff shortage
+T00403,Customer data error
+T00404,Staff shortage
+T00405,System outage
+T00406,Payment gateway error
+T00407,Staff shortage
+T00408,Courier failure
+T00409,Staff shortage
+T00410,System outage
+T00411,Customer data error
+T00412,Customer data error
+T00413,Process not followed
+T00414,System outage
+T00415,Staff shortage
+T00416,Customer data error
+T00417,Process not followed
+T00418,Courier failure
+T00419,Faulty product batch
+T00420,Wrong information given
+T00421,System outage
+T00422,Payment gateway error
+T00423,Customer data error
+T00424,System outage
+T00425,System outage
+T00426,Payment gateway error
+T00427,Staff shortage
+T00428,Faulty product batch
+T00429,System outage
+T00430,Courier failure
+T00431,Staff shortage
+T00432,Faulty product batch
+T00433,Payment gateway error
+T00434,Staff shortage
+T00435,System outage
+T00436,Payment gateway error
+T00437,System outage
+T00438,Staff shortage
+T00439,System outage
+T00440,Staff shortage
+T00441,Faulty product batch
+T00442,Staff shortage
+T00443,Wrong information given
+T00444,Staff shortage
+T00445,System outage
+T00446,Staff shortage
+T00447,Faulty product batch
+T00448,Courier failure
+T00449,Wrong information given
+T00450,Process not followed
+T00451,Courier failure
+T00452,Wrong information given
+T00453,Wrong information given
+T00454,Customer data error
+T00455,Process not followed
+T00456,Process not followed
+T00457,Payment gateway error
+T00458,Process not followed
+T00459,System outage
+T00460,Process not followed
+T00461,Courier failure
+T00462,Courier failure
+T00463,System outage
+T00464,Process not followed
+T00465,System outage
+T00466,System outage
+T00467,Wrong information given
+T00468,Faulty product batch
+T00469,Process not followed
+T00470,System outage
+T00471,Payment gateway error
+T00472,System outage
+T00473,System outage
+T00474,System outage
+T00475,Faulty product batch
+T00476,Process not followed
+T00477,System outage
+T00478,Wrong information given
+T00479,Process not followed
+T00480,Payment gateway error
+T00481,Staff shortage
+T00482,Faulty product batch
+T00483,System outage
+T00484,Wrong information given
+T00485,Staff shortage
+T00486,Faulty product batch
+T00487,Payment gateway error
+T00488,Customer data error
+T00489,Process not followed
+T00490,Process not followed
+T00491,Wrong information given
+T00492,Customer data error
+T00493,Faulty product batch
+T00494,System outage
+T00495,Wrong information given
+T00496,Process not followed
+T00497,Courier failure
+T00498,Process not followed
+T00499,System outage
+T00500,Payment gateway error
+T00501,System outage
+T00502,Wrong information given
+T00503,Staff shortage
+T00504,Process not followed
+T00505,System outage
+T00506,System outage
+T00507,Wrong information given
+T00508,Wrong information given
+T00509,Payment gateway error
+T00510,Wrong information given
+T00511,System outage
+T00512,Payment gateway error
+T00513,Faulty product batch
+T00514,Staff shortage
+T00515,Wrong information given
+T00516,Staff shortage
+T00517,Wrong information given
+T00518,Staff shortage
+T00519,Faulty product batch
+T00520,System outage
+T00521,Staff shortage
+T00522,Wrong information given
+T00523,Staff shortage
+T00524,Customer data error
+T00525,Process not followed
+T00526,Faulty product batch
+T00527,Process not followed
+T00528,Staff shortage
+T00529,Staff shortage
+T00530,Payment gateway error
+T00531,Faulty product batch
+T00532,System outage
+T00533,System outage
+T00534,Courier failure
+T00535,Payment gateway error
+T00536,Staff shortage
+T00537,Customer data error
+T00538,Process not followed
+T00539,Process not followed
+T00540,Staff shortage
+T00541,Courier failure
+T00542,Customer data error
+T00543,Faulty product batch
+T00544,Payment gateway error
+T00545,Process not followed
+T00546,Payment gateway error
+T00547,System outage
+T00548,Faulty product batch
+T00549,Payment gateway error
+T00550,Wrong information given
+T00551,Wrong information given
+T00552,Staff shortage
+T00553,Faulty product batch
+T00554,Customer data error
+T00555,Faulty product batch
+T00556,System outage
+T00557,Payment gateway error
+T00558,Faulty product batch
+T00559,Staff shortage
+T00560,Customer data error
+T00561,Staff shortage
+T00562,System outage
+T00563,Faulty product batch
+T00564,Staff shortage
+T00565,Wrong information given
+T00566,Wrong information given
+T00567,Faulty product batch
+T00568,Courier failure
+T00569,Wrong information given
+T00570,Faulty product batch
+T00571,Staff shortage
+T00572,Payment gateway error
+T00573,System outage
+T00574,Faulty product batch
+T00575,Process not followed
+T00576,Staff shortage
+T00577,Faulty product batch
+T00578,Process not followed
+T00579,Process not followed
+T00580,Customer data error
+T00581,System outage
+T00582,Customer data error
+T00583,Faulty product batch
+T00584,Payment gateway error
+T00585,System outage
+T00586,Payment gateway error
+T00587,System outage
+T00588,Payment gateway error
+T00589,System outage
+T00590,Payment gateway error
+T00591,Staff shortage
+T00592,Staff shortage
+T00593,Staff shortage
+T00594,Staff shortage
+T00595,Customer data error
+T00596,System outage
+T00597,Payment gateway error
+T00598,Wrong information given
+T00599,Payment gateway error
+T00600,Payment gateway error
+T00601,Process not followed
+T00602,Customer data error
+T00603,Faulty product batch
+T00604,Wrong information given
+T00605,Courier failure
+T00606,Faulty product batch
+T00607,Customer data error
+T00608,Payment gateway error
+T00609,Customer data error
+T00610,Process not followed
+T00611,Customer data error
+T00612,System outage
+T00613,Staff shortage
+T00614,System outage
+T00615,System outage
+T00616,Process not followed
+T00617,Courier failure
+T00618,System outage
+T00619,Courier failure
+T00620,Wrong information given
+T00621,Courier failure
+T00622,Customer data error
+T00623,Process not followed
+T00624,Wrong information given
+T00625,Wrong information given
+T00626,System outage
+T00627,Process not followed
+T00628,Customer data error
+T00629,Staff shortage
+T00630,Faulty product batch
+T00631,System outage
+T00632,Staff shortage
+T00633,Process not followed
+T00634,Payment gateway error
+T00635,Customer data error
+T00636,Faulty product batch
+T00637,Faulty product batch
+T00638,Wrong information given
+T00639,Staff shortage
+T00640,Courier failure
+T00641,Staff shortage
+T00642,Process not followed
+T00643,Wrong information given
+T00644,Process not followed
+T00645,Staff shortage
+T00646,Wrong information given
+T00647,Wrong information given
+T00648,Process not followed
+T00649,Process not followed
+T00650,Payment gateway error
+T00651,Payment gateway error
+T00652,Courier failure
+T00653,Wrong information given
+T00654,Courier failure
+T00655,Wrong information given
+T00656,System outage
+T00657,System outage
+T00658,System outage
+T00659,Payment gateway error
+T00660,Payment gateway error
+T00661,Payment gateway error
+T00662,Wrong information given
+T00663,Payment gateway error
+T00664,Staff shortage
+T00665,System outage
+T00666,System outage
+T00667,Staff shortage
+T00668,Courier failure
+T00669,Staff shortage
+T00670,Payment gateway error
+T00671,Staff shortage
+T00672,Payment gateway error
+T00673,Wrong information given
+T00674,Customer data error
+T00675,Payment gateway error
+T00676,Courier failure
+T00677,Staff shortage
+T00678,Faulty product batch
+T00679,Courier failure
+T00680,Faulty product batch
+T00681,Wrong information given
+T00682,Staff shortage
+T00683,Staff shortage
+T00684,System outage
+T00685,Process not followed
+T00686,System outage
+T00687,System outage
+T00688,Courier failure
+T00689,Customer data error
+T00690,Wrong information given
+T00691,Customer data error
+T00692,Wrong information given
+T00693,Payment gateway error
+T00694,Faulty product batch
+T00695,Faulty product batch
+T00696,Faulty product batch
+T00697,Wrong information given
+T00698,Process not followed
+T00699,Courier failure
+T00700,Faulty product batch
+T00701,Process not followed
+T00702,Wrong information given
+T00703,Staff shortage
+T00704,Payment gateway error
+T00705,Staff shortage
+T00706,Faulty product batch
+T00707,Customer data error
+T00708,Staff shortage
+T00709,Wrong information given
+T00710,Process not followed
+T00711,Staff shortage
+T00712,Process not followed
+T00713,Staff shortage
+T00714,System outage
+T00715,Customer data error
+T00716,Courier failure
+T00717,Customer data error
+T00718,Process not followed
+T00719,Payment gateway error
+T00720,Process not followed
+T00721,Payment gateway error
+T00722,Wrong information given
+T00723,Faulty product batch
+T00724,Faulty product batch
+T00725,System outage
+T00726,Customer data error
+T00727,System outage
+T00728,Courier failure
+T00729,Courier failure
+T00730,Staff shortage
+T00731,Wrong information given
+T00732,Payment gateway error
+T00733,Process not followed
+T00734,Faulty product batch
+T00735,Customer data error
+T00736,Customer data error
+T00737,Customer data error
+T00738,Customer data error
+T00739,Process not followed
+T00740,Process not followed
+T00741,Payment gateway error
+T00742,System outage
+T00743,Payment gateway error
+T00744,Wrong information given
+T00745,Courier failure
+T00746,Courier failure
+T00747,Process not followed
+T00748,Faulty product batch
+T00749,Courier failure
+T00750,Courier failure
+T00751,System outage
+T00752,Staff shortage
+T00753,Courier failure
+T00754,Faulty product batch
+T00755,Payment gateway error
+T00756,Process not followed
+T00757,Staff shortage
+T00758,System outage
+T00759,System outage
+T00760,Customer data error
+T00761,Payment gateway error
+T00762,Customer data error
+T00763,Payment gateway error
+T00764,Process not followed
+T00765,Process not followed
+T00766,Wrong information given
+T00767,Staff shortage
+T00768,Faulty product batch
+T00769,Customer data error
+T00770,Payment gateway error
+T00771,Process not followed
+T00772,System outage
+T00773,Staff shortage
+T00774,System outage
+T00775,Faulty product batch
+T00776,Staff shortage
+T00777,Staff shortage
+T00778,Staff shortage
+T00779,Staff shortage
+T00780,Process not followed
+T00781,System outage
+T00782,Process not followed
+T00783,Process not followed
+T00784,Process not followed
+T00785,Payment gateway error
+T00786,Staff shortage
+T00787,Process not followed
+T00788,System outage
+T00789,Process not followed
+T00790,Payment gateway error
+T00791,Wrong information given
+T00792,Process not followed
+T00793,Customer data error
+T00794,Customer data error
+T00795,Process not followed
+T00796,Faulty product batch
+T00797,System outage
+T00798,Faulty product batch
+T00799,Payment gateway error
+T00800,Faulty product batch
+T00801,Faulty product batch
+T00802,Payment gateway error
+T00803,Wrong information given
+T00804,Customer data error
+T00805,Wrong information given
+T00806,Courier failure
+T00807,System outage
+T00808,Payment gateway error
+T00809,Courier failure
+T00810,Process not followed
+T00811,System outage
+T00812,Faulty product batch
+T00813,System outage
+T00814,Customer data error
+T00815,System outage
+T00816,Faulty product batch
+T00817,Process not followed
+T00818,Wrong information given
+T00819,Process not followed
+T00820,Wrong information given
+T00821,Staff shortage
+T00822,Process not followed
+T00823,Faulty product batch
+T00824,System outage
+T00825,Staff shortage
+T00826,Process not followed
+T00827,Process not followed
+T00828,System outage
+T00829,Wrong information given
+T00830,Payment gateway error
+T00831,Process not followed
+T00832,Wrong information given
+T00833,Payment gateway error
+T00834,Faulty product batch
+T00835,Wrong information given
+T00836,System outage
+T00837,System outage
+T00838,Faulty product batch
+T00839,Wrong information given
+T00840,Staff shortage
+T00841,Courier failure
+T00842,Process not followed
+T00843,Faulty product batch
+T00844,Wrong information given
+T00845,Staff shortage
+T00846,Process not followed
+T00847,System outage
+T00848,System outage
+T00849,Customer data error
+T00850,System outage
+T00851,Process not followed
+T00852,Staff shortage
+T00853,Process not followed
+T00854,Process not followed
+T00855,System outage
+T00856,Staff shortage
+T00857,Process not followed
+T00858,Customer data error
+T00859,Courier failure
+T00860,Faulty product batch
+T00861,Courier failure
+T00862,Payment gateway error
+T00863,Staff shortage
+T00864,Courier failure
+T00865,Wrong information given
+T00866,Payment gateway error
+T00867,Customer data error
+T00868,Wrong information given
+T00869,Customer data error
+T00870,Customer data error
+T00871,Staff shortage
+T00872,Process not followed
+T00873,Wrong information given
+T00874,Process not followed
+T00875,System outage
+T00876,Process not followed
+T00877,System outage
+T00878,Faulty product batch
+T00879,Faulty product batch
+T00880,Payment gateway error
+T00881,Wrong information given
+T00882,Payment gateway error
+T00883,Customer data error
+T00884,Wrong information given
+T00885,System outage
+T00886,System outage
+T00887,Customer data error
+T00888,Process not followed
+T00889,Process not followed
+T00890,Process not followed
+T00891,System outage
+T00892,Wrong information given
+T00893,Wrong information given
+T00894,Process not followed
+T00895,Customer data error
+T00896,Staff shortage
+T00897,Staff shortage
+T00898,Faulty product batch
+T00899,Payment gateway error
+T00900,Wrong information given
+T00901,Process not followed
+T00902,Faulty product batch
+T00903,System outage
+T00904,Process not followed
+T00905,System outage
+T00906,Staff shortage
+T00907,Courier failure
+T00908,Staff shortage
+T00909,Wrong information given
+T00910,Faulty product batch
+T00911,Courier failure
+T00912,Faulty product batch
+T00913,Faulty product batch
+T00914,Faulty product batch
+T00915,System outage
+T00916,Staff shortage
+T00917,Process not followed
+T00918,System outage
+T00919,Payment gateway error
+T00920,Process not followed
+T00921,Wrong information given
+T00922,Staff shortage
+T00923,Faulty product batch
+T00924,Staff shortage
+T00925,System outage
+T00926,Staff shortage
+T00927,Courier failure
+T00928,Process not followed
+T00929,Staff shortage
+T00930,Process not followed
+T00931,System outage
+T00932,Wrong information given
+T00933,Faulty product batch
+T00934,System outage
+T00935,Process not followed
+T00936,Faulty product batch
+T00937,System outage
+T00938,Faulty product batch
+T00939,Customer data error
+T00940,Faulty product batch
+T00941,Staff shortage
+T00942,Courier failure
+T00943,Staff shortage
+T00944,Courier failure
+T00945,Staff shortage
+T00946,Faulty product batch
+T00947,System outage
+T00948,Process not followed
+T00949,Faulty product batch
+T00950,System outage
+T00951,Process not followed
+T00952,Customer data error
+T00953,Process not followed
+T00954,Payment gateway error
+T00955,Wrong information given
+T00956,System outage
+T00957,Faulty product batch
+T00958,Payment gateway error
+T00959,Process not followed
+T00960,System outage
+T00961,Process not followed
+T00962,Payment gateway error
+T00963,System outage
+T00964,Staff shortage
+T00965,Process not followed
+T00966,Staff shortage
+T00967,Process not followed
+T00968,Staff shortage
+T00969,System outage
+T00970,Wrong information given
+T00971,Staff shortage
+T00972,Faulty product batch
+T00973,System outage
+T00974,System outage
+T00975,System outage
+T00976,Faulty product batch
+T00977,Payment gateway error
+T00978,Wrong information given
+T00979,Courier failure
+T00980,Wrong information given
+T00981,Wrong information given
+T00982,System outage
+T00983,Process not followed
+T00984,Staff shortage
+T00985,Staff shortage
+T00986,Staff shortage
+T00987,Faulty product batch
+T00988,Payment gateway error
+T00989,Process not followed
+T00990,Faulty product batch
+T00991,System outage
+T00992,Payment gateway error
+T00993,Process not followed
+T00994,Payment gateway error
+T00995,Process not followed
+T00996,System outage
+T00997,Faulty product batch
+T00998,System outage
+T00999,Wrong information given
+T01000,Faulty product batch
+T01001,System outage
+T01002,Wrong information given
+T01003,Staff shortage
+T01004,Staff shortage
+T01005,System outage
+T01006,Faulty product batch
+T01007,System outage
+T01008,System outage
+T01009,Process not followed
+T01010,Customer data error
+T01011,System outage
+T01012,Staff shortage
+T01013,System outage
+T01014,Courier failure
+T01015,Staff shortage
+T01016,Staff shortage
+T01017,Process not followed
+T01018,Process not followed
+T01019,Wrong information given
+T01020,System outage
+T01021,Faulty product batch
+T01022,System outage
+T01023,Process not followed
+T01024,Staff shortage
+T01025,Courier failure
+T01026,Faulty product batch
+T01027,Staff shortage
+T01028,Customer data error
+T01029,Payment gateway error
+T01030,Process not followed
+T01031,System outage
+T01032,Faulty product batch
+T01033,Faulty product batch
+T01034,Payment gateway error
+T01035,Staff shortage
+T01036,Courier failure
+T01037,System outage
+T01038,Process not followed
+T01039,Staff shortage
+T01040,Payment gateway error
+T01041,Process not followed
+T01042,Customer data error
+T01043,Process not followed
+T01044,Staff shortage
+T01045,Payment gateway error
+T01046,Process not followed
+T01047,Process not followed
+T01048,System outage
+T01049,Wrong information given
+T01050,Faulty product batch
+T01051,Customer data error
+T01052,Wrong information given
+T01053,Courier failure
+T01054,System outage
+T01055,Faulty product batch
+T01056,Staff shortage
+T01057,Staff shortage
+T01058,Customer data error
+T01059,Process not followed
+T01060,Courier failure
+T01061,Courier failure
+T01062,Process not followed
+T01063,System outage
+T01064,Faulty product batch
+T01065,System outage
+T01066,Faulty product batch
+T01067,Faulty product batch
+T01068,Process not followed
+T01069,Customer data error
+T01070,Faulty product batch
+T01071,System outage
+T01072,Wrong information given
+T01073,Faulty product batch
+T01074,Faulty product batch
+T01075,Staff shortage
+T01076,Courier failure
+T01077,System outage
+T01078,Process not followed
+T01079,Process not followed
+T01080,Faulty product batch
+T01081,System outage
+T01082,Courier failure
+T01083,System outage
+T01084,Process not followed
+T01085,Staff shortage
+T01086,System outage
+T01087,System outage
+T01088,System outage
+T01089,Wrong information given
+T01090,Faulty product batch
+T01091,Process not followed
+T01092,Staff shortage
+T01093,Customer data error
+T01094,Staff shortage
+T01095,Customer data error
+T01096,Process not followed
+T01097,Payment gateway error
+T01098,Wrong information given
+T01099,System outage
+T01100,Faulty product batch
+T01101,Customer data error
+T01102,Process not followed
+T01103,Courier failure
+T01104,Wrong information given
+T01105,Faulty product batch
+T01106,Courier failure
+T01107,Customer data error
+T01108,Courier failure
+T01109,Staff shortage
+T01110,Payment gateway error
+T01111,Faulty product batch
+T01112,Wrong information given
+T01113,Wrong information given
+T01114,System outage
+T01115,Customer data error
+T01116,Process not followed
+T01117,Staff shortage
+T01118,Staff shortage
+T01119,Staff shortage
+T01120,System outage
+T01121,Courier failure
+T01122,System outage
+T01123,Courier failure
+T01124,Staff shortage
+T01125,Staff shortage
+T01126,Wrong information given
+T01127,Customer data error
+T01128,Faulty product batch
+T01129,Staff shortage
+T01130,Customer data error
+T01131,Staff shortage
+T01132,Courier failure
+T01133,Staff shortage
+T01134,Process not followed
+T01135,Wrong information given
+T01136,Staff shortage
+T01137,Courier failure
+T01138,Staff shortage
+T01139,Wrong information given
+T01140,Process not followed
+T01141,System outage
+T01142,Courier failure
+T01143,Staff shortage
+T01144,Staff shortage
+T01145,System outage
+T01146,Wrong information given
+T01147,Courier failure
+T01148,Courier failure
+T01149,Faulty product batch
+T01150,System outage
+T01151,Wrong information given
+T01152,Customer data error
+T01153,Process not followed
+T01154,System outage
+T01155,System outage
+T01156,Faulty product batch
+T01157,Staff shortage
+T01158,Process not followed
+T01159,Process not followed
+T01160,Courier failure
+T01161,System outage
+T01162,System outage
+T01163,System outage
+T01164,Process not followed
+T01165,Customer data error
+T01166,Staff shortage
+T01167,Wrong information given
+T01168,Courier failure
+T01169,Wrong information given
+T01170,Staff shortage
+T01171,Process not followed
+T01172,System outage
+T01173,Staff shortage
+T01174,Faulty product batch
+T01175,Staff shortage
+T01176,Staff shortage
+T01177,Wrong information given
+T01178,Faulty product batch
+T01179,Courier failure
+T01180,Staff shortage
+T01181,Customer data error
+T01182,Wrong information given
+T01183,System outage
+T01184,Process not followed
+T01185,Staff shortage
+T01186,System outage
+T01187,Staff shortage
+T01188,Courier failure
+T01189,System outage
+T01190,Payment gateway error
+T01191,Staff shortage
+T01192,Faulty product batch
+T01193,System outage
+T01194,System outage
+T01195,Customer data error
+T01196,System outage
+T01197,Customer data error
+T01198,Staff shortage
+T01199,Staff shortage
+T01200,Faulty product batch
+T01201,Wrong information given
+T01202,Process not followed
+T01203,Process not followed
+T01204,Customer data error
+T01205,Faulty product batch
+T01206,Staff shortage
+T01207,Process not followed
+T01208,Staff shortage
+T01209,Customer data error
+T01210,System outage
+T01211,Courier failure
+T01212,Faulty product batch
+T01213,Wrong information given
+T01214,System outage
+T01215,Faulty product batch
+T01216,Wrong information given
+T01217,Wrong information given
+T01218,Customer data error
+T01219,Wrong information given
+T01220,System outage
+T01221,Faulty product batch
+T01222,Staff shortage
+T01223,Customer data error
+T01224,System outage
+T01225,System outage
+T01226,Staff shortage
+T01227,Wrong information given
+T01228,Wrong information given
+T01229,System outage
+T01230,Process not followed
+T01231,Staff shortage
+T01232,Wrong information given
+T01233,Payment gateway error
+T01234,Process not followed
+T01235,Wrong information given
+T01236,Wrong information given
+T01237,Staff shortage
+T01238,System outage
+T01239,Wrong information given
+T01240,Process not followed
+T01241,Wrong information given
+T01242,System outage
+T01243,System outage
+T01244,Staff shortage
+T01245,Courier failure
+T01246,Customer data error
+T01247,Wrong information given
+T01248,Faulty product batch
+T01249,Staff shortage
+T01250,Wrong information given
+T01251,Payment gateway error
+T01252,Process not followed
+T01253,Courier failure
+T01254,Wrong information given
+T01255,Customer data error
+T01256,Wrong information given
+T01257,Staff shortage
+T01258,System outage
+T01259,Process not followed
+T01260,Wrong information given
+T01261,Wrong information given
+T01262,Staff shortage
+T01263,Wrong information given
+T01264,System outage
+T01265,Process not followed
+T01266,System outage
+T01267,Courier failure
+T01268,Wrong information given
+T01269,Staff shortage
+T01270,Process not followed
+T01271,Wrong information given
+T01272,Wrong information given
+T01273,Courier failure
+T01274,Customer data error
+T01275,Process not followed
+T01276,System outage
+T01277,Wrong information given
+T01278,System outage
+T01279,Faulty product batch
+T01280,Staff shortage
+T01281,Customer data error
+T01282,Process not followed
+T01283,Process not followed
+T01284,Customer data error
+T01285,Courier failure
+T01286,Courier failure
+T01287,Staff shortage
+T01288,Wrong information given
+T01289,System outage
+T01290,Faulty product batch
+T01291,Courier failure
+T01292,Faulty product batch
+T01293,System outage
+T01294,Process not followed
+T01295,Process not followed
+T01296,Process not followed
+T01297,Courier failure
+T01298,System outage
+T01299,Staff shortage
+T01300,Process not followed
+T01301,System outage
+T01302,Process not followed
+T01303,Courier failure
+T01304,Payment gateway error
+T01305,Customer data error
+T01306,Faulty product batch
+T01307,Process not followed
+T01308,Staff shortage
+T01309,Wrong information given
+T01310,Staff shortage
+T01311,Wrong information given
+T01312,System outage
+T01313,Process not followed
+T01314,System outage
+T01315,System outage
+T01316,Courier failure
+T01317,Process not followed
+T01318,Wrong information given
+T01319,Process not followed
+T01320,Faulty product batch
+T01321,Faulty product batch
+T01322,Staff shortage
+T01323,Customer data error
+T01324,Wrong information given
+T01325,Process not followed
+T01326,System outage
+T01327,Faulty product batch
+T01328,System outage
+T01329,Customer data error
+T01330,Customer data error
+T01331,System outage
+T01332,System outage
+T01333,Process not followed
+T01334,Staff shortage
+T01335,Faulty product batch
+T01336,Wrong information given
+T01337,Customer data error
+T01338,Wrong information given
+T01339,Courier failure
+T01340,System outage
+T01341,Process not followed
+T01342,Process not followed
+T01343,Staff shortage
+T01344,System outage
+T01345,Payment gateway error
+T01346,Process not followed
+T01347,Customer data error
+T01348,Process not followed
+T01349,Wrong information given
+T01350,Process not followed
+T01351,Payment gateway error
+T01352,Staff shortage
+T01353,Payment gateway error
+T01354,Courier failure
+T01355,Courier failure
+T01356,Faulty product batch
+T01357,Wrong information given
+T01358,Customer data error
+T01359,Wrong information given
+T01360,Wrong information given
+T01361,Staff shortage
+T01362,System outage
+T01363,Process not followed
+T01364,Wrong information given
+T01365,Wrong information given
+T01366,Process not followed
+T01367,Process not followed
+T01368,Staff shortage
+T01369,Process not followed
+T01370,Courier failure
+T01371,Wrong information given
+T01372,Customer data error
+T01373,Process not followed
+T01374,Payment gateway error
+T01375,System outage
+T01376,Payment gateway error
+T01377,System outage
+T01378,Payment gateway error
+T01379,Staff shortage
+T01380,Process not followed
+T01381,Process not followed
+T01382,Customer data error
+T01383,System outage
+T01384,Courier failure
+T01385,Wrong information given
+T01386,Customer data error
+T01387,Courier failure
+T01388,Process not followed
+T01389,Staff shortage
+T01390,System outage
+T01391,System outage
+T01392,Process not followed
+T01393,Customer data error
+T01394,Process not followed
+T01395,Payment gateway error
+T01396,Process not followed
+T01397,Courier failure
+T01398,Payment gateway error
+T01399,Process not followed
+T01400,Wrong information given
+T01401,Faulty product batch
+T01402,System outage
+T01403,Process not followed
+T01404,Faulty product batch
+T01405,System outage
+T01406,Wrong information given
+T01407,Payment gateway error
+T01408,Wrong information given
+T01409,Faulty product batch
+T01410,Staff shortage
+T01411,System outage
+T01412,Staff shortage
+T01413,Payment gateway error
+T01414,Process not followed
+T01415,Wrong information given
+T01416,Process not followed
+T01417,Courier failure
+T01418,System outage
+T01419,Staff shortage
+T01420,Process not followed
+T01421,Customer data error
+T01422,Faulty product batch
+T01423,Staff shortage
+T01424,Process not followed
+T01425,Process not followed
+T01426,Courier failure
+T01427,Courier failure
+T01428,Faulty product batch
+T01429,Courier failure
+T01430,Faulty product batch
+T01431,Faulty product batch
+T01432,Courier failure
+T01433,Customer data error
+T01434,Faulty product batch
+T01435,Faulty product batch
+T01436,Process not followed
+T01437,Faulty product batch
+T01438,Process not followed
+T01439,Faulty product batch
+T01440,Process not followed
+T01441,Faulty product batch
+T01442,System outage
+T01443,Wrong information given
+T01444,System outage
+T01445,Courier failure
+T01446,System outage
+T01447,Staff shortage
+T01448,Payment gateway error
+T01449,Customer data error
+T01450,Faulty product batch
+T01451,Wrong information given
+T01452,Faulty product batch
+T01453,Customer data error
+T01454,System outage
+T01455,Customer data error
+T01456,Process not followed
+T01457,Courier failure
+T01458,Customer data error
+T01459,Process not followed
+T01460,Staff shortage
+T01461,Process not followed
+T01462,Courier failure
+T01463,Faulty product batch
+T01464,Faulty product batch
+T01465,Wrong information given
+T01466,System outage
+T01467,Customer data error
+T01468,Faulty product batch
+T01469,Wrong information given
+T01470,Faulty product batch
+T01471,System outage
+T01472,Staff shortage
+T01473,Process not followed
+T01474,System outage
+T01475,System outage
+T01476,Courier failure
+T01477,Customer data error
+T01478,Process not followed
+T01479,Customer data error
+T01480,Wrong information given
+T01481,System outage
+T01482,Wrong information given
+T01483,System outage
+T01484,Payment gateway error
+T01485,System outage
+T01486,Payment gateway error
+T01487,System outage
+T01488,Wrong information given
+T01489,Staff shortage
+T01490,Courier failure
+T01491,System outage
+T01492,Wrong information given
+T01493,Payment gateway error
+T01494,Staff shortage
+T01495,Courier failure
+T01496,Customer data error
+T01497,Staff shortage
+T01498,Staff shortage
+T01499,System outage
+T01500,Payment gateway error
+T01501,Courier failure
+T01502,Faulty product batch
+T01503,Wrong information given
+T01504,Payment gateway error
+T01505,Process not followed
+T01506,Faulty product batch
+T01507,Staff shortage
+T01508,Payment gateway error
+T01509,Process not followed
+T01510,Faulty product batch
+T01511,Payment gateway error
+T01512,Wrong information given
+T01513,Wrong information given
+T01514,System outage
+T01515,Courier failure
+T01516,Process not followed
+T01517,Process not followed
+T01518,System outage
+T01519,Wrong information given
+T01520,Courier failure
+T01521,Faulty product batch
+T01522,Staff shortage
+T01523,System outage
+T01524,Staff shortage
+T01525,Courier failure
+T01526,Wrong information given
+T01527,Customer data error
+T01528,Payment gateway error
+T01529,System outage
+T01530,Payment gateway error
+T01531,Wrong information given
+T01532,Faulty product batch
+T01533,Payment gateway error
+T01534,Customer data error
+T01535,Courier failure
+T01536,Staff shortage
+T01537,System outage
+T01538,System outage
+T01539,Staff shortage
+T01540,Customer data error
+T01541,Faulty product batch
+T01542,Wrong information given
+T01543,Process not followed
+T01544,System outage
+T01545,Faulty product batch
+T01546,Staff shortage
+T01547,System outage
+T01548,Faulty product batch
+T01549,Staff shortage
+T01550,Process not followed
+T01551,Process not followed
+T01552,Process not followed
+T01553,System outage
+T01554,Payment gateway error
+T01555,Process not followed
+T01556,Process not followed
+T01557,Customer data error
+T01558,Process not followed
+T01559,Courier failure
+T01560,Process not followed
+T01561,Faulty product batch
+T01562,Wrong information given
+T01563,Courier failure
+T01564,Courier failure
+T01565,Customer data error
+T01566,Faulty product batch
+T01567,Customer data error
+T01568,Staff shortage
+T01569,System outage
+T01570,Faulty product batch
+T01571,Faulty product batch
+T01572,Customer data error
+T01573,Staff shortage
+T01574,Process not followed
+T01575,Wrong information given
+T01576,Courier failure
+T01577,Courier failure
+T01578,Customer data error
+T01579,Staff shortage
+T01580,Courier failure
+T01581,Faulty product batch
+T01582,System outage
+T01583,Staff shortage
+T01584,Customer data error
+T01585,Faulty product batch
+T01586,Customer data error
+T01587,Customer data error
+T01588,Process not followed
+T01589,System outage
+T01590,Courier failure
+T01591,Payment gateway error
+T01592,Staff shortage
+T01593,Payment gateway error
+T01594,Staff shortage
+T01595,Courier failure
+T01596,Faulty product batch
+T01597,Wrong information given
+T01598,Customer data error
+T01599,Customer data error
+T01600,Process not followed
+T01601,Staff shortage
+T01602,Staff shortage
+T01603,Staff shortage
+T01604,System outage
+T01605,Courier failure
+T01606,Faulty product batch
+T01607,Courier failure
+T01608,Process not followed
+T01609,Customer data error
+T01610,Process not followed
+T01611,Process not followed
+T01612,Payment gateway error
+T01613,Payment gateway error
+T01614,Staff shortage
+T01615,System outage
+T01616,Wrong information given
+T01617,Staff shortage
+T01618,Payment gateway error
+T01619,Process not followed
+T01620,Courier failure
+T01621,Staff shortage
+T01622,Payment gateway error
+T01623,Wrong information given
+T01624,Payment gateway error
+T01625,Staff shortage
+T01626,Faulty product batch
+T01627,Staff shortage
+T01628,Faulty product batch
+T01629,Staff shortage
+T01630,Staff shortage
+T01631,Courier failure
+T01632,Courier failure
+T01633,Process not followed
+T01634,Faulty product batch
+T01635,System outage
+T01636,Staff shortage
+T01637,Staff shortage
+T01638,Staff shortage
+T01639,Customer data error
+T01640,Faulty product batch
+T01641,Staff shortage
+T01642,Staff shortage
+T01643,Faulty product batch
+T01644,Process not followed
+T01645,Staff shortage
+T01646,Staff shortage
+T01647,System outage
+T01648,Staff shortage
+T01649,System outage
+T01650,Courier failure
+T01651,System outage
+T01652,System outage
+T01653,Staff shortage
+T01654,System outage
+T01655,System outage
+T01656,Customer data error
+T01657,Staff shortage
+T01658,Staff shortage
+T01659,Courier failure
+T01660,Faulty product batch
+T01661,Staff shortage
+T01662,System outage
+T01663,Courier failure
+T01664,Courier failure
+T01665,Process not followed
+T01666,Payment gateway error
+T01667,Staff shortage
+T01668,Process not followed
+T01669,System outage
+T01670,Faulty product batch
+T01671,System outage
+T01672,Staff shortage
+T01673,Process not followed
+T01674,Wrong information given
+T01675,Process not followed
+T01676,Faulty product batch
+T01677,Process not followed
+T01678,Payment gateway error
+T01679,Process not followed
+T01680,Payment gateway error
+T01681,Faulty product batch
+T01682,Payment gateway error
+T01683,Payment gateway error
+T01684,Customer data error
+T01685,Payment gateway error
+T01686,Courier failure
+T01687,System outage
+T01688,Process not followed
+T01689,System outage
+T01690,Payment gateway error
+T01691,Payment gateway error
+T01692,Payment gateway error
+T01693,Process not followed
+T01694,Staff shortage
+T01695,Faulty product batch
+T01696,Wrong information given
+T01697,Staff shortage
+T01698,Staff shortage
+T01699,Customer data error
+T01700,System outage
+T01701,Staff shortage
+T01702,Payment gateway error
+T01703,Customer data error
+T01704,Process not followed
+T01705,Payment gateway error
+T01706,Wrong information given
+T01707,Payment gateway error
+T01708,Payment gateway error
+T01709,Courier failure
+T01710,Staff shortage
+T01711,Customer data error
+T01712,Customer data error
+T01713,Customer data error
+T01714,Staff shortage
+T01715,Payment gateway error
+T01716,Process not followed
+T01717,Customer data error
+T01718,Payment gateway error
+T01719,Faulty product batch
+T01720,Staff shortage
+T01721,Faulty product batch
+T01722,Courier failure
+T01723,Process not followed
+T01724,Courier failure
+T01725,Customer data error
+T01726,Payment gateway error
+T01727,System outage
+T01728,Customer data error
+T01729,Process not followed
+T01730,Staff shortage
+T01731,System outage
+T01732,Process not followed
+T01733,System outage
+T01734,Process not followed
+T01735,System outage
+T01736,Payment gateway error
+T01737,Wrong information given
+T01738,Faulty product batch
+T01739,Staff shortage
+T01740,Payment gateway error
+T01741,System outage
+T01742,Courier failure
+T01743,Wrong information given
+T01744,Process not followed
+T01745,Process not followed
+T01746,Staff shortage
+T01747,Faulty product batch
+T01748,System outage
+T01749,Payment gateway error
+T01750,Process not followed
+T01751,Staff shortage
+T01752,Staff shortage
+T01753,Customer data error
+T01754,Staff shortage
+T01755,Staff shortage
+T01756,Staff shortage
+T01757,System outage
+T01758,Wrong information given
+T01759,Faulty product batch
+T01760,Payment gateway error
+T01761,Customer data error
+T01762,Wrong information given
+T01763,Customer data error
+T01764,Customer data error
+T01765,Process not followed
+T01766,Faulty product batch
+T01767,Courier failure
+T01768,Courier failure
+T01769,Wrong information given
+T01770,Wrong information given
+T01771,Process not followed
+T01772,Payment gateway error
+T01773,Courier failure
+T01774,Process not followed
+T01775,Process not followed
+T01776,Process not followed
+T01777,Staff shortage
+T01778,Wrong information given
+T01779,Process not followed
+T01780,Wrong information given
+T01781,Customer data error
+T01782,Courier failure
+T01783,Wrong information given
+T01784,Payment gateway error
+T01785,Faulty product batch
+T01786,Customer data error
+T01787,Courier failure
+T01788,System outage
+T01789,Staff shortage
+T01790,Staff shortage
+T01791,Process not followed
+T01792,Customer data error
+T01793,Customer data error
+T01794,Process not followed
+T01795,Staff shortage
+T01796,System outage
+T01797,Staff shortage
+T01798,System outage
+T01799,System outage
+T01800,Process not followed
+T01801,Faulty product batch
+T01802,Faulty product batch
+T01803,Customer data error
+T01804,System outage
+T01805,System outage
+T01806,Staff shortage
+T01807,Wrong information given
+T01808,Payment gateway error
+T01809,Wrong information given
+T01810,System outage
+T01811,Staff shortage
+T01812,Process not followed
+T01813,Staff shortage
+T01814,System outage
+T01815,Staff shortage
+T01816,Process not followed
+T01817,Staff shortage
+T01818,Faulty product batch
+T01819,System outage
+T01820,Process not followed
+T01821,Wrong information given
+T01822,System outage
+T01823,Process not followed
+T01824,System outage
+T01825,Staff shortage
+T01826,System outage
+T01827,Staff shortage
+T01828,System outage
+T01829,System outage
+T01830,Faulty product batch
+T01831,Courier failure
+T01832,Wrong information given
+T01833,Courier failure
+T01834,Staff shortage
+T01835,Faulty product batch
+T01836,Payment gateway error
+T01837,Courier failure
+T01838,Payment gateway error
+T01839,Customer data error
+T01840,Payment gateway error
+T01841,Process not followed
+T01842,Staff shortage
+T01843,Wrong information given
+T01844,Courier failure
+T01845,Faulty product batch
+T01846,Staff shortage
+T01847,System outage
+T01848,Faulty product batch
+T01849,Courier failure
+T01850,Staff shortage
+T01851,Courier failure
+T01852,System outage
+T01853,Wrong information given
+T01854,Process not followed
+T01855,Staff shortage
+T01856,Staff shortage
+T01857,Staff shortage
+T01858,Process not followed
+T01859,Customer data error
+T01860,Payment gateway error
+T01861,Wrong information given
+T01862,Staff shortage
+T01863,Faulty product batch
+T01864,Faulty product batch
+T01865,Courier failure
+T01866,Courier failure
+T01867,Customer data error
+T01868,Customer data error
+T01869,System outage
+T01870,Wrong information given
+T01871,Wrong information given
+T01872,System outage
+T01873,System outage
+T01874,Faulty product batch
+T01875,Payment gateway error
+T01876,Wrong information given
+T01877,Process not followed
+T01878,Courier failure
+T01879,Wrong information given
+T01880,Wrong information given
+T01881,System outage
+T01882,Wrong information given
+T01883,System outage
+T01884,System outage
+T01885,Staff shortage
+T01886,Staff shortage
+T01887,System outage
+T01888,Process not followed
+T01889,Customer data error
+T01890,Courier failure
+T01891,Customer data error
+T01892,Payment gateway error
+T01893,Process not followed
+T01894,System outage
+T01895,Staff shortage
+T01896,Payment gateway error
+T01897,Customer data error
+T01898,Payment gateway error
+T01899,Process not followed
+T01900,Customer data error
+T01901,System outage
+T01902,Payment gateway error
+T01903,Wrong information given
+T01904,Payment gateway error
+T01905,Staff shortage
+T01906,Faulty product batch
+T01907,Payment gateway error
+T01908,Courier failure
+T01909,Wrong information given
+T01910,Staff shortage
+T01911,System outage
+T01912,Staff shortage
+T01913,Payment gateway error
+T01914,Wrong information given
+T01915,Courier failure
+T01916,Wrong information given
+T01917,Staff shortage
+T01918,Staff shortage
+T01919,System outage
+T01920,Process not followed
+T01921,Process not followed
+T01922,Process not followed
+T01923,Courier failure
+T01924,Payment gateway error
+T01925,System outage
+T01926,Process not followed
+T01927,Courier failure
+T01928,Staff shortage
+T01929,System outage
+T01930,Customer data error
+T01931,Staff shortage
+T01932,Courier failure
+T01933,Staff shortage
+T01934,Courier failure
+T01935,Process not followed
+T01936,Faulty product batch
+T01937,Staff shortage
+T01938,Staff shortage
+T01939,Process not followed
+T01940,Wrong information given
+T01941,Staff shortage
+T01942,Staff shortage
+T01943,Wrong information given
+T01944,Wrong information given
+T01945,Courier failure
+T01946,Process not followed
+T01947,System outage
+T01948,Process not followed
+T01949,Wrong information given
+T01950,Process not followed
+T01951,Staff shortage
+T01952,Wrong information given
+T01953,Wrong information given
+T01954,Customer data error
+T01955,Process not followed
+T01956,Faulty product batch
+T01957,Wrong information given
+T01958,Courier failure
+T01959,Customer data error
+T01960,Staff shortage
+T01961,Courier failure
+T01962,Process not followed
+T01963,Staff shortage
+T01964,System outage
+T01965,Staff shortage
+T01966,Courier failure
+T01967,Courier failure
+T01968,Staff shortage
+T01969,Wrong information given
+T01970,Staff shortage
+T01971,Process not followed
+T01972,Process not followed
+T01973,Payment gateway error
+T01974,Payment gateway error
+T01975,Staff shortage
+T01976,Process not followed
+T01977,Customer data error
+T01978,Staff shortage
+T01979,Customer data error
+T01980,System outage
+T01981,Staff shortage
+T01982,Process not followed
+T01983,Process not followed
+T01984,Wrong information given
+T01985,Wrong information given
+T01986,Process not followed
+T01987,System outage
+T01988,Customer data error
+T01989,Customer data error
+T01990,Faulty product batch
+T01991,Payment gateway error
+T01992,Staff shortage
+T01993,Wrong information given
+T01994,Process not followed
+T01995,Wrong information given
+T01996,Wrong information given
+T01997,Payment gateway error
+T01998,Staff shortage
+T01999,Faulty product batch
+T02000,Wrong information given
+T02001,Customer data error
+T02002,Customer data error
+T02003,Payment gateway error
+T02004,Customer data error
+T02005,Process not followed
+T02006,Faulty product batch
+T02007,Faulty product batch
+T02008,Staff shortage
+T02009,Process not followed
+T02010,Wrong information given
+T02011,Payment gateway error
+T02012,Faulty product batch
+T02013,Faulty product batch
+T02014,Courier failure
+T02015,Faulty product batch
+T02016,Wrong information given
+T02017,Payment gateway error
+T02018,System outage
+T02019,Payment gateway error
+T02020,Courier failure
+T02021,Process not followed
+T02022,Courier failure
+T02023,Wrong information given
+T02024,Process not followed
+T02025,Wrong information given
+T02026,Staff shortage
+T02027,System outage
+T02028,Wrong information given
+T02029,Wrong information given
+T02030,Staff shortage
+T02031,Staff shortage
+T02032,Staff shortage
+T02033,Staff shortage
+T02034,Staff shortage
+T02035,Payment gateway error
+T02036,Payment gateway error
+T02037,Staff shortage
+T02038,Wrong information given
+T02039,Wrong information given
+T02040,Customer data error

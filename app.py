@@ -1,14 +1,18 @@
 """AI Ops Tracker: Streamlit page. Run with: streamlit run app.py"""
 
+import os
 from datetime import datetime, time
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
-from tracker import logic
+from tracker import causes, logic
 
-SAMPLE = Path(__file__).parent / "data" / "sample_service_desk.csv"
+DATA = Path(__file__).parent / "data"
+SAMPLE = DATA / "sample_service_desk.csv"
+SAMPLE_TRUTH = DATA / "sample_true_causes.csv"
+SAMPLE_AI_TAGS = Path(os.environ.get("OPS_TRACKER_SAMPLE_AI_TAGS", DATA / "sample_ai_tags.csv"))
 MAX_ROWS = 20_000
 NONE = "(none)"
 SAMPLE_OPTION = "Use sample data (synthetic service desk)"
@@ -25,17 +29,28 @@ def load_sample() -> pd.DataFrame:
     return logic.read_csv(SAMPLE)
 
 
+def secret(name: str) -> str | None:
+    """Read a setting from Streamlit secrets, else the environment. Never shown on the page."""
+    try:
+        value = st.secrets.get(name)
+    except Exception:
+        value = None
+    return value or os.environ.get(name) or None
+
+
 # ---------- 1. Data ----------
 source = st.radio("Data", [SAMPLE_OPTION, UPLOAD_OPTION], horizontal=True)
 try:
     if source == SAMPLE_OPTION:
         raw = load_sample()
+        source_key = "sample"
         st.caption("Sample data is synthetic: a made-up multi-branch service desk, 2,040 items, Oct to Dec 2026.")
     else:
         upload = st.file_uploader("CSV file", type="csv")
         if upload is None:
             st.stop()
         raw = logic.read_csv(upload)
+        source_key = upload.file_id
         if len(raw) > MAX_ROWS:
             st.error(f"This demo takes up to {MAX_ROWS:,} rows. Your file has {len(raw):,}.")
             st.stop()
@@ -150,6 +165,90 @@ else:
     else:
         st.dataframe(repeats, hide_index=True, use_container_width=True)
     extra["location_repeat"] = repeat_flags
+
+# ---------- 6. Root causes ----------
+st.subheader("Root causes")
+if mapping["description"] is None:
+    st.info("Map a description column to see root causes.")
+else:
+    labels_series = None
+    is_sample = source == SAMPLE_OPTION
+    sample_mapping_ok = is_sample and mapping["item_id"] == "ticket_id" and mapping["description"] == "description"
+    if is_sample:
+        labels = causes.SAMPLE_LABELS
+        st.caption("Labels for the sample: " + ", ".join(labels) + ".")
+        truth = pd.read_csv(SAMPLE_TRUTH, dtype=str).set_index("ticket_id")["true_cause"]
+        keyword_tags = pd.Series(
+            [causes.keyword_tag(d, causes.SAMPLE_KEYWORDS) for d in clean["description"]],
+            index=clean["item_id"].tolist(),
+        )
+        ai_tags = None
+        if sample_mapping_ok and SAMPLE_AI_TAGS.exists():
+            saved = pd.read_csv(SAMPLE_AI_TAGS, dtype=str)
+            ai_tags = saved.set_index("ticket_id")["root_cause_label"]
+            st.caption(
+                f"AI tags made with {saved['model'].iloc[0]} on {saved['tagged_on'].iloc[0]}, saved in the repo."
+            )
+        else:
+            st.caption("No saved AI tags for this view, so keyword tags are shown.")
+        tags = ai_tags if ai_tags is not None else keyword_tags
+        checks = [f"keyword rules match the intended cause on {causes.accuracy(keyword_tags, truth):.0%} of rows"]
+        if ai_tags is not None:
+            checks.append(f"AI tags match on {causes.accuracy(ai_tags, truth):.0%}")
+        st.caption(
+            "Sanity check on synthetic data (not a measure of model quality): " + "; ".join(checks) + "."
+        )
+        labels_series = in_scope["item_id"].map(tags)
+    else:
+        labels = causes.parse_labels(
+            st.text_area("Root-cause labels (one per line)", "\n".join(causes.STARTER_LABELS), height=200)
+        )
+        tag_key = (source_key, mapping["item_id"], mapping["description"], tuple(labels))
+        stored = st.session_state.get("cause_tags")
+        if stored and stored[0] != tag_key:
+            stored = None
+            st.session_state.pop("cause_tags", None)
+        api_key = secret("GEMINI_API_KEY")
+        used = st.session_state.get("ai_descriptions_used", 0)
+        left = causes.remaining_quota(used)
+        if not api_key:
+            st.info("AI tagging needs a Gemini API key set by the app owner.")
+        else:
+            st.warning(
+                "Descriptions are sent to Google's Gemini free tier, which may use them to improve its products. "
+                "Only use synthetic or public data."
+            )
+            pool = clean[clean["description"].str.strip() != ""]
+            if len(pool) > left:
+                pool = pool.sample(n=left, random_state=0) if left else pool.iloc[0:0]
+                st.caption(f"This session can tag {left} more descriptions, so a random {left} are used.")
+            if st.button("Tag causes with AI", disabled=left == 0 or pool.empty):
+                st.session_state["ai_descriptions_used"] = used + len(pool)  # counted even if tagging fails
+                bar = st.progress(0.0, text="Tagging...")
+                try:
+                    result = causes.tag_with_gemini(
+                        pool[["item_id", "description"]],
+                        labels,
+                        causes.make_client(api_key),
+                        model=secret("GEMINI_MODEL") or causes.DEFAULT_MODEL,
+                        on_progress=lambda done, total: bar.progress(done / total, text=f"Batch {done} of {total}"),
+                    )
+                    stored = (tag_key, result)
+                    st.session_state["cause_tags"] = stored
+                except causes.TaggingError as exc:
+                    st.error(str(exc))
+                bar.empty()
+            if left == 0:
+                st.caption("This session has used its 500 AI descriptions.")
+        if stored:
+            labels_series = in_scope["item_id"].map(stored[1])
+        else:
+            st.info("No root-cause tags yet.")
+    if labels_series is not None:
+        tagged = in_scope.assign(root_cause_label=labels_series).dropna(subset=["root_cause_label"])
+        if not tagged.empty:
+            st.dataframe(causes.cause_summary(tagged), hide_index=True, use_container_width=True)
+        extra["root_cause_label"] = labels_series
 
 if extra:
     st.download_button(

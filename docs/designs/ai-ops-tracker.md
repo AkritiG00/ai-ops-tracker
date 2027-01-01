@@ -113,6 +113,8 @@ Descriptions say the same thing in different words ("AC not cooling", "cooling f
 - **Quality:** the view shows the share tagged "Other"; above 20% it suggests editing the label list. Before release, the author hand-labels 100 Sample B rows and reports how often the model agrees (see §13), compared with a simple keyword-matching baseline.
 - **Storage:** results for the samples are stored as files in the repo. Results for uploads live only in the visitor's own session memory and disappear when the tab closes. There is no cache shared between visitors.
 
+Amendment (Phase 3, 2027-01-01): the author chose the Google Gemini API free tier (default model gemini-3.5-flash-lite) instead of a paid API. Each distinct description is sent once, cut to 1,000 characters; a 429 or 503 is retried once. Uploads are capped at 500 AI-tagged descriptions per session. There is no live AI call for the sample: its AI tags come from scripts/pretag_sample.py and are saved in the repo. Google may use free-tier prompts to improve its products, so only synthetic or public data is sent. For the synthetic sample, accuracy is measured against the cause each description was generated from, not hand labels.
+
 ### 6.5 Weekly summary (template, no AI)
 - "This week" = the 7 days ending on the as-of date; "last week" = the 7 days before that.
 - Figures computed by code: items created this week and last week; items closed this week; Missed rate = Missed ÷ items closed in the week; change in Missed rate in percentage points; open Breached count as of the as-of date; top 3 location-repeat pairs (already flagged over the N-day window) ranked by how many of their items were created this week; top 3 cause labels by count this week.
@@ -134,6 +136,7 @@ The app runs as one Streamlit server process shared by all visitors; each visito
 - **Hosting:** Streamlit Community Cloud (free, deploys from a public GitHub repo). Fallback: Hugging Face Spaces (also free, supports Streamlit).
 - **Repo:** one public GitHub repo with README, sample CSVs, pre-tagged results and a demo video link.
 - **Cost:** Phase 0 writes a token and cost estimate for tagging Sample B and for one 500-description upload at current prices, and sets a monthly spending cap on the API account. Because the default demo uses stored results and sample labels are locked, hitting the cap stops only upload tagging, not the demo. The 500-per-session limit resets when someone opens a new tab, so the monthly spending cap is the real control.
+- Amendment (Phase 3): the LLM is Gemini on its free tier, with the key created in a Google Cloud project that has no billing account, so no charges can occur; the free tier's daily limits are the real control.
 
 ## 9. Alternatives considered
 
@@ -184,6 +187,7 @@ The app runs as one Streamlit server process shared by all visitors; each visito
 - An interviewer sees all three views on sample data within 1 minute of opening the link, with no setup.
 - The author answers "how does it decide late / repeat / what the summary says?" without notes.
 - Cause labels agree with the author's hand labels on at least 80% of 100 Sample B rows, and beat the keyword baseline. (If not reached, the README reports the actual figure.)
+  Amendment (Phase 3): this criterion applies to a real public dataset with free-text narratives. On the synthetic sample (32 template sentences) the keyword baseline already scores 100%, so the sample's score is only a sanity check.
 - A second, different public dataset loads with only column mapping changed, and each view it has data for works.
 
 ## 14. Open questions

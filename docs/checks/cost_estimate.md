@@ -1,5 +1,7 @@
 # AI tagging cost estimate (Phase 0), 2027-01-01
 
+> Not used: the author chose the free Gemini tier instead (see docs/plans/phase3.md). Kept for reference.
+
 Job: tag every description in the sample file (2,040 rows) with one root-cause label, in batches of 50.
 
 ## Token estimate
