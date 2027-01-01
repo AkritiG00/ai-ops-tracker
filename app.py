@@ -25,7 +25,8 @@ st.warning("Demo only. Do not upload real company or customer data.")
 
 
 @st.cache_data
-def load_sample() -> pd.DataFrame:
+def load_sample(file_version: int) -> pd.DataFrame:
+    """Cached per file version, so a new sample file is picked up after a redeploy."""
     return logic.read_csv(SAMPLE)
 
 
@@ -42,7 +43,7 @@ def secret(name: str) -> str | None:
 source = st.radio("Data", [SAMPLE_OPTION, UPLOAD_OPTION], horizontal=True)
 try:
     if source == SAMPLE_OPTION:
-        raw = load_sample()
+        raw = load_sample(SAMPLE.stat().st_mtime_ns)
         source_key = "sample"
         st.caption("Sample data is synthetic: a made-up multi-branch service desk, 2,040 items, Oct to Dec 2026.")
     else:
