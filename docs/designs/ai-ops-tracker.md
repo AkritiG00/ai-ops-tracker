@@ -14,13 +14,13 @@ Answering these by hand takes a few hours a week, differs between people, and th
 
 The AI Ops Tracker is a small web app that takes any such log as a CSV file and answers the three questions.
 
-The real goal: it is a portfolio project for the author's applications to operations strategy and business operations roles. In a 3-minute demo it must show that she can turn messy operations data into decisions and use AI where it adds something a pivot table cannot. It must work on data from any industry.
+Built as a portfolio project. In a 3-minute demo it must show that the author can turn messy operations data into decisions and use AI where it adds something a pivot table cannot. It must work on data from any industry.
 
 ## 2. Users
 
 - **Demo persona:** an operations manager who owns a queue of work items and reports upward weekly.
 - **Actual audience:** interviewers who open a public link or watch a demo video, then ask how it works.
-- **Builder:** the author, not a professional developer. Background: advanced Excel (Power Query, pivots, XLOOKUP), basic Power BI, SQL and Alteryx, and one year in the operations PMO of Indus Towers (an Indian telecom tower company) tracking trouble-ticket closure and finding causes of repeat faults at sites. She will build it with an AI coding assistant and must be able to explain every part.
+- **Builder:** the author. Background: advanced Excel (Power Query, pivots, XLOOKUP), basic Power BI, SQL and Alteryx, and one year in the operations PMO of Indus Towers (an Indian telecom tower company) tracking trouble-ticket closure and finding causes of repeat faults at sites. She will build it with an AI coding assistant and must be able to explain every part.
 
 ## 3. Goals and non-goals
 
