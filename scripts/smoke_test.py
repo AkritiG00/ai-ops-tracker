@@ -1,6 +1,8 @@
 """Smoke test for the live app: opens it in a headless browser and checks that it renders.
 
-Usage: python scripts/smoke_test.py <app-url> [screenshot-path]
+Usage: python scripts/smoke_test.py <app-url> [screenshot-path] [--shots DIR]
+
+With --shots DIR, a passing run also saves app_top.png and app_full.png in DIR (for the README).
 
 Uses only the bundled sample data: no upload, no AI call, no API key.
 Exits 0 when the page shows the title, the delay view and the weekly summary with no
@@ -41,10 +43,11 @@ def find_errors(page) -> list[str]:
     return found
 
 
-def main(url: str, shot: str) -> int:
+def main(url: str, shot: str, shots_dir: str | None = None) -> int:
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": 1400, "height": 1000})
+        # A tall window so the whole app fits inside Streamlit Cloud's full-height frame.
+        page = browser.new_page(viewport={"width": 1400, "height": 4200 if shots_dir else 1000})
         page.goto(url, wait_until="domcontentloaded", timeout=60_000)
         deadline = time.time() + TIMEOUT_S
         missing = REQUIRED_TEXT
@@ -68,6 +71,15 @@ def main(url: str, shot: str) -> int:
                 return 1
             if not missing:
                 print("PASS: the app loaded and shows " + ", ".join(REQUIRED_TEXT) + ".")
+                if shots_dir:
+                    import os
+
+                    os.makedirs(shots_dir, exist_ok=True)
+                    time.sleep(5)  # let charts finish drawing
+                    page.screenshot(path=os.path.join(shots_dir, "app_full.png"))
+                    page.screenshot(path=os.path.join(shots_dir, "app_top.png"),
+                                    clip={"x": 0, "y": 0, "width": 1400, "height": 1100})
+                    print(f"Saved screenshots in {shots_dir}.")
                 return 0
             time.sleep(5)
         page.screenshot(path=shot, full_page=True)
@@ -76,7 +88,13 @@ def main(url: str, shot: str) -> int:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
+    args = sys.argv[1:]
+    shots = None
+    if "--shots" in args:
+        i = args.index("--shots")
+        shots = args[i + 1]
+        del args[i : i + 2]
+    if not args:
         print(__doc__)
         sys.exit(2)
-    sys.exit(main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "smoke_failure.png"))
+    sys.exit(main(args[0], args[1] if len(args) > 1 else "smoke_failure.png", shots))

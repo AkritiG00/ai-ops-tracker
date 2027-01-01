@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      screenshots:
+        description: "Also save screenshots of the app"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -34,7 +39,12 @@ jobs:
         if: github.event_name == 'push'
         run: sleep 240
       - name: Open the live app and check it renders
-        run: python scripts/smoke_test.py "$APP_URL" smoke_failure.png
+        run: |
+          if [ "${{ inputs.screenshots }}" = "true" ]; then
+            python scripts/smoke_test.py "$APP_URL" smoke_failure.png --shots shots
+          else
+            python scripts/smoke_test.py "$APP_URL" smoke_failure.png
+          fi
       - name: Save screenshot on failure
         if: failure()
         uses: actions/upload-artifact@v4
@@ -42,3 +52,9 @@ jobs:
           name: smoke-failure-screenshot
           path: smoke_failure.png
           if-no-files-found: ignore
+      - name: Save screenshots
+        if: success() && inputs.screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-screenshots
+          path: shots/
