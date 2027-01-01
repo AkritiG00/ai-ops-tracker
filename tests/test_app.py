@@ -49,7 +49,8 @@ def test_app_without_closed_date_still_shows_repeats():
     assert len(at.metric) == 0
     table = _repeats_table(at)
     assert table is not None and table.iloc[0]["location"] == "Harbour"
-    assert len(at.get("download_button")) == 1
+    labels = [b.proto.label for b in at.get("download_button")]
+    assert "Download results (CSV)" in labels
 
 
 def _cause_table(at):
@@ -96,3 +97,20 @@ def test_app_upload_without_key_offers_no_ai(tmp_path):
     at.radio[0].set_value("Upload a CSV").run()
     assert not at.exception
     assert len(at.button) == 0
+
+
+def test_app_weekly_summary_matches_views(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPS_TRACKER_SAMPLE_AI_TAGS", str(tmp_path / "missing.csv"))
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    assert not at.exception, at.exception
+    text = " ".join(m.value for m in at.markdown)
+    assert "Week ending 31 Dec 2026." in text
+    breached = next(m.value for m in at.metric if m.label == "Breached")
+    assert f"{breached} open items are past SLA." in text
+    assert "Delivery delay at Harbour" in text  # the flagged hotspot
+    causes_table = _cause_table(at)
+    top = text.split("Top causes this week: ")[1].split(".")[0].split("; ")
+    for item in top:
+        assert item.rsplit(" (", 1)[0] in set(causes_table["root_cause"])
+    labels = [b.proto.label for b in at.get("download_button")]
+    assert "Download summary (text)" in labels

@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from tracker import causes, logic
+from tracker import causes, logic, summary
 
 DATA = Path(__file__).parent / "data"
 SAMPLE = DATA / "sample_service_desk.csv"
@@ -122,6 +122,7 @@ if in_scope.empty:
     st.stop()
 
 extra = {}
+flagged = repeats = summary_labels = None
 
 # ---------- 4. Delay view ----------
 st.subheader("Delay view")
@@ -199,6 +200,7 @@ else:
             "Sanity check on synthetic data (not a measure of model quality): " + "; ".join(checks) + "."
         )
         labels_series = in_scope["item_id"].map(tags)
+        summary_labels = clean["item_id"].map(tags)
     else:
         labels = causes.parse_labels(
             st.text_area("Root-cause labels (one per line)", "\n".join(causes.STARTER_LABELS), height=200)
@@ -242,6 +244,7 @@ else:
                 st.caption("This session has used its 500 AI descriptions.")
         if stored:
             labels_series = in_scope["item_id"].map(stored[1])
+            summary_labels = clean["item_id"].map(stored[1])
         else:
             st.info("No root-cause tags yet.")
     if labels_series is not None:
@@ -249,6 +252,17 @@ else:
         if not tagged.empty:
             st.dataframe(causes.cause_summary(tagged), hide_index=True, use_container_width=True)
         extra["root_cause_label"] = labels_series
+
+# ---------- 7. Weekly summary ----------
+st.subheader("Weekly summary")
+facts = summary.weekly_facts(clean, as_of, flagged, repeats, summary_labels)
+summary_text = summary.render_summary(facts)
+with st.container(border=True):
+    st.markdown(summary_text)
+st.caption("Every figure is computed from the data; no AI is used for this summary.")
+if source != SAMPLE_OPTION and summary_labels is not None and summary_labels.isna().any():
+    st.caption("Top causes come from the AI-tagged rows only.")
+st.download_button("Download summary (text)", summary_text, file_name="weekly_summary.txt", mime="text/plain")
 
 if extra:
     st.download_button(

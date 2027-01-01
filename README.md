@@ -6,7 +6,7 @@ Upload any operations log (tickets, orders, complaints) as a CSV and get three a
 2. **Which problems keep coming back**, at the same location or with the same root cause written in different words?
 3. **What should the manager know this week**, in one short summary?
 
-> Status: Phases 1–3 done: upload, column mapping, delay view, repeat problems by location, and AI root-cause tagging (Gemini free tier). The weekly summary comes next. See the [design spec](docs/designs/ai-ops-tracker.md).
+> Status: Phases 1–4 done: upload, column mapping, delay view, repeat problems by location, AI root-cause tagging (Gemini free tier) and a weekly manager summary. Deploy polish and a demo video come next. See the [design spec](docs/designs/ai-ops-tracker.md).
 
 ## Why
 
@@ -32,7 +32,7 @@ Python, Streamlit, pandas, Google Gemini API (free tier, `google-genai`). Hosted
 - [x] Phase 1: upload, column mapping, delay flags
 - [x] Phase 2: location repeats
 - [x] Phase 3: AI cause tagging (Gemini free tier) with a keyword baseline
-- [ ] Phase 4: weekly summary
+- [x] Phase 4: weekly summary (computed by code, no AI)
 - [ ] Phase 5: deploy, demo video
 
 ## Run locally
