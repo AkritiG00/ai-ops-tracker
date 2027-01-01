@@ -5,8 +5,8 @@ Run from the repo root with your key in the environment (never commit the key):
     GEMINI_API_KEY=... python scripts/pretag_sample.py
 
 Writes data/sample_ai_tags.csv (ticket_id, root_cause_label, model, tagged_on) and prints the
-sanity-check score against the intended causes. The sample has only 32 distinct sentences, so this
-sends one request.
+sanity-check score against the intended causes. Each distinct text is sent once: about 1,860 texts,
+so roughly 38 requests, paced a few seconds apart (about 3 minutes).
 """
 
 import os
