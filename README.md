@@ -44,6 +44,8 @@ streamlit run app.py
 
 Tests: `pip install -r requirements-dev.txt` then `pytest` (no key or network needed).
 
+Live check: a GitHub Actions workflow (`.github/workflows/live-smoke-test.yml`) opens the deployed app about 4 minutes after each update to `main`, and on demand from the Actions tab, and checks that it renders with no error. It uses only the sample data, so it never calls the AI.
+
 ## AI tagging setup (Gemini free tier)
 
 1. Create a Gemini API key in Google AI Studio, in a Google Cloud project with **no billing account**, so the free tier can't turn into charges.

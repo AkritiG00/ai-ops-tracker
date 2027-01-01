@@ -1,0 +1,44 @@
+# Opens the live Streamlit app after each update to main (once it has had time to rebuild)
+# and checks that it renders. Uses only the sample data: no upload, no AI call, no secrets.
+name: Live app smoke test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-smoke-test
+  cancel-in-progress: true
+
+env:
+  APP_URL: https://ai-ops-tracker-ailpleux2yj8owwcluhe74.streamlit.app/
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          pip install playwright==1.66.1
+          python -m playwright install --with-deps chromium
+      - name: Wait for Streamlit to rebuild after a push
+        if: github.event_name == 'push'
+        run: sleep 240
+      - name: Open the live app and check it renders
+        run: python scripts/smoke_test.py "$APP_URL" smoke_failure.png
+      - name: Save screenshot on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-failure-screenshot
+          path: smoke_failure.png
+          if-no-files-found: ignore
