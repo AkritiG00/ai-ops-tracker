@@ -52,6 +52,14 @@ jobs:
           name: smoke-failure-screenshot
           path: smoke_failure.png
           if-no-files-found: ignore
+      - name: Print screenshots into the log (base64), so they can be fetched without artifact storage
+        if: success() && inputs.screenshots
+        run: |
+          for f in shots/*.png; do
+            echo "BEGIN-SHOT $(basename "$f")"
+            base64 -w 0 "$f"; echo
+            echo "END-SHOT"
+          done
       - name: Save screenshots
         if: success() && inputs.screenshots
         uses: actions/upload-artifact@v4
