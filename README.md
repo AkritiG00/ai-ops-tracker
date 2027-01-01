@@ -6,7 +6,7 @@ Upload any operations log (tickets, orders, complaints) as a CSV and get three a
 2. **Which problems keep coming back**, at the same location or with the same root cause written in different words?
 3. **What should the manager know this week**, in one short summary?
 
-> Status: Phase 1 done: upload, column mapping, delay flags and delay view. Repeats and AI cause tagging come next. See the [design spec](docs/designs/ai-ops-tracker.md).
+> Status: Phases 1 and 2 done: upload, column mapping, delay view and repeat problems by location. AI cause tagging comes next. See the [design spec](docs/designs/ai-ops-tracker.md).
 
 ## Why
 
@@ -18,7 +18,7 @@ Ops teams in every industry answer these questions by hand in Excel every week. 
 |---|---|
 | Column mapping | Map any CSV to a fixed schema: id, created, closed, category, location, description |
 | Delay flags | Plain arithmetic: On track / At risk / Breached (open), Met / Missed (closed) |
-| Location repeats | Same category at the same location 3+ times in the last 30 days |
+| Location repeats | Same category at one location with 3+ items and at least 2× that category's typical count, last 30 days |
 | Cause repeats | An LLM tags each description with one label from a fixed list; accuracy checked against 100 hand-labelled rows |
 | Weekly summary | A template filled by code; every figure is computed, not generated |
 
@@ -30,7 +30,7 @@ Python, Streamlit, pandas, a small hosted LLM with structured output. Hosted on 
 
 - [x] Phase 0: build plan reviewed; synthetic sample data (public datasets still to be added)
 - [x] Phase 1: upload, column mapping, delay flags
-- [ ] Phase 2: location repeats
+- [x] Phase 2: location repeats
 - [ ] Phase 3: AI cause tagging with an accuracy check
 - [ ] Phase 4: weekly summary
 - [ ] Phase 5: deploy, demo video

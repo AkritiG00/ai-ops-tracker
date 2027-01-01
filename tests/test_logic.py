@@ -235,11 +235,24 @@ def test_overdue_table_has_location_when_mapped():
 
 # ---------- download ----------
 
-def test_download_frame_keeps_original_headers(flagged):
+def test_download_frame_with_sla_and_repeats(flagged):
     original = frame([r[:4] for r in HAND] + [["A7", "2026-12-11 00:00", "", "General"]])
-    out = logic.download_frame(original, flagged)
-    assert list(out.columns) == ["id", "created", "closed", "cat", "sla_status", "hours_overdue"]
+    flags = pd.Series(False, index=flagged.index)
+    out = logic.download_frame(original, flagged.index, {
+        "sla_status": flagged["sla_status"],
+        "hours_overdue": flagged["hours_overdue"].round(1),
+        "location_repeat": flags,
+    })
+    assert list(out.columns) == ["id", "created", "closed", "cat", "sla_status", "hours_overdue", "location_repeat"]
     assert len(out) == len(HAND)
+
+
+def test_download_frame_location_only():
+    original = frame([["1", "2026-12-01", "", "A"], ["2", "2026-12-02", "", "A"]])
+    idx = original.index[:1]
+    out = logic.download_frame(original, idx, {"location_repeat": pd.Series([True, False], index=original.index)})
+    assert list(out.columns) == ["id", "created", "closed", "cat", "location_repeat"]
+    assert out["location_repeat"].tolist() == [True]
 
 
 def test_safe_csv_escapes_formulas():
@@ -255,6 +268,84 @@ def test_safe_csv_escapes_formulas():
     assert text.splitlines()[0] == "a,b,n"  # no index column
 
 
+# ---------- location repeats ----------
+
+REP_AS_OF = pd.Timestamp("2026-12-31 23:59:59")
+MAP_LOC = {**MAP, "location": "loc"}
+
+
+def loc_frame(rows):
+    return pd.DataFrame(rows, columns=["id", "created", "closed", "cat", "loc"])
+
+
+def repeat_rows():
+    rows, n = [], 0
+
+    def add(cat, loc, created, count=1):
+        nonlocal n
+        for _ in range(count):
+            n += 1
+            rows.append([f"R{n}", created, "", cat, loc])
+
+    add("A", "L1", "2026-12-20 10:00", 8)
+    add("A", "L1", "2026-12-31 23:59:59")        # exactly at as-of -> inside (9th item)
+    add("A", "L2", "2026-12-20 10:00", 3)
+    add("A", "L3", "2026-12-20 10:00", 3)
+    add("A", "L4", "2026-12-20 10:00", 2)
+    add("B", "L1", "2026-12-20 10:00", 2)        # typical 1.0, lift passes, min count (3) fails
+    add("B", "L2", "2026-12-20 10:00")
+    add("B", "L3", "2026-12-20 10:00")
+    add("A", "L1", "2026-11-30 23:59:59")        # exactly as-of minus 30 days -> outside
+    add("A", "L1", "2026-11-30 12:00")           # 31 days before -> outside
+    add("A", "", "2026-12-20 10:00")             # blank location -> not counted
+    add("A", "L1", "2027-01-02 10:00")           # after as-of -> not counted
+    return rows
+
+
+@pytest.fixture
+def rep():
+    clean, _ = logic.prepare(loc_frame(repeat_rows()), MAP_LOC)
+    return clean
+
+
+def test_location_repeats_table_and_flags(rep):
+    table, flags = logic.location_repeats(rep, REP_AS_OF)
+    assert list(table.columns) == ["category", "location", "items_in_window", "typical_for_category", "times_typical"]
+    assert table.values.tolist() == [["A", "L1", 9, 3.0, 3.0]]
+    assert table["items_in_window"].dtype.kind == "i"
+    flagged_ids = set(rep.loc[flags, "item_id"])
+    assert flagged_ids == {f"R{i}" for i in range(1, 10)}
+    assert flags.index.equals(rep.index)
+
+
+def test_location_repeats_lift_one(rep):
+    table, _ = logic.location_repeats(rep, REP_AS_OF, lift=1.0)
+    assert set(zip(table["category"], table["location"])) == {("A", "L1"), ("A", "L2"), ("A", "L3")}
+
+
+def test_location_repeats_two_locations_never_flagged():
+    rows = [[f"X{i}", "2026-12-20", "", "C", "L1"] for i in range(10)] + [["Y", "2026-12-20", "", "C", "L2"]]
+    clean, _ = logic.prepare(loc_frame(rows), MAP_LOC)
+    table, _ = logic.location_repeats(clean, REP_AS_OF)
+    assert table.empty  # typical = 5.5; 10 < 11 -> known limit, nothing to compare against
+
+
+def test_location_repeats_empty_window(rep):
+    table, flags = logic.location_repeats(rep, pd.Timestamp("2026-01-01"))
+    assert table.empty and list(table.columns) == ["category", "location", "items_in_window", "typical_for_category", "times_typical"]
+    assert not flags.any() and flags.index.equals(rep.index)
+
+
+def test_location_repeats_requires_location():
+    clean, _ = logic.prepare(frame([["1", "2026-12-20", "", "A"]]), MAP)
+    with pytest.raises(ValueError, match="location not mapped"):
+        logic.location_repeats(clean, REP_AS_OF)
+
+
+def test_distinct_locations_ignores_blank(rep):
+    assert logic.distinct_locations(rep) == 4
+
+
 # ---------- sample file ----------
 
 def test_sample_file_sanity():
@@ -267,3 +358,6 @@ def test_sample_file_sanity():
     assert sum(logic.status_counts(out).values()) == len(out)
     open_share = out["is_open"].mean()
     assert 0.08 <= open_share <= 0.20
+    table, _ = logic.location_repeats(clean, logic.default_as_of(clean).normalize() + pd.Timedelta(hours=23, minutes=59, seconds=59))
+    assert (table.loc[0, "category"], table.loc[0, "location"]) == ("Delivery delay", "Harbour")
+    assert len(table) <= 5

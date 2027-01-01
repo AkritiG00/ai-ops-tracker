@@ -57,7 +57,7 @@ There is no "status" fallback: when the closing-time column exists, an empty cel
 
 ### Settings
 Shown on the main screen: one default SLA in hours, and the as-of date (default: the latest created_at in the file).
-Inside an "Advanced" panel: per-category SLA overrides, at-risk threshold (default 75% of SLA), repeat window N (default 30 days), location-repeat minimum count (default 3).
+Inside an "Advanced" panel: per-category SLA overrides, at-risk threshold (default 75% of SLA), repeat window N (default 30 days), location-repeat minimum count (default 3), location-repeat lift (default 2.0 times the category's typical count; see 6.3).
 
 ### Size limits
 - Non-AI views (delay, location repeats, summary): up to 20,000 rows, a practical limit for free hosting memory and page speed.
@@ -76,7 +76,7 @@ Both field lists are unverified at the time of writing (not checked against the 
 
 1. **Delay view:** counts of On track / At risk / Breached (open) and Met / Missed (closed); a table of breached and at-risk items sorted by hours overdue; median closure hours by category.
 2. **Repeats view:**
-   - Location repeats: category + location pairs with at least the minimum count in the last N days, ranked by count.
+   - Location repeats: category + location pairs with at least the minimum count and at least lift × the category's typical count in the last N days, ranked by count, with a "times typical" column.
    - Cause repeats: share of items per root-cause label, the categories and locations each label spans, three example descriptions per label, and the share tagged "Other".
 3. **Weekly summary:** a short paragraph built from a code-filled template (§6.5), no AI. Downloadable as text.
 4. **Download CSV:** input columns plus sla_status, hours_overdue, location_repeat (true/false), root_cause_label.
@@ -102,7 +102,7 @@ Data checks (rows are excluded and counted in a "rows skipped" note):
 | duplicate item_id | keep the first, skip the rest |
 
 ### 6.3 Location repeats (no AI)
-Count items per category + location created in the N days up to the as-of date. Pairs at or above the minimum count are flagged; every item in a flagged pair gets location_repeat = true. Only shown when a location column is mapped. Coarse locations (few distinct values) make this view less useful; the screen shows the number of distinct locations so the user can judge.
+Count items per category + location created in the N days up to the as-of date. Pairs at or above the minimum count are flagged; every item in a flagged pair gets location_repeat = true. Amendment (Phase 2, 2027-01-01): a pair is flagged only if it also has at least lift × the category's typical count (default 2.0), where typical = the median count for that category across the locations where it appears in the window. Reason: with coarse locations almost every pair passes a plain minimum count. Lift 1.0 flags pairs at or above the category's median; it does not restore the plain rule. Known limit: at lift 2.0 or more, a category seen at only one or two locations is never flagged, because there is nothing to compare against. Only shown when a location column is mapped. Coarse locations (few distinct values) make this view less useful; the screen shows the number of distinct locations so the user can judge.
 
 ### 6.4 Cause repeats (AI)
 Descriptions say the same thing in different words ("AC not cooling", "cooling failure", "room too hot"). A large language model (LLM) tags each description with one root-cause label.

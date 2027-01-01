@@ -214,11 +214,60 @@ def overdue_table(flagged: pd.DataFrame) -> pd.DataFrame:
     return table
 
 
-def download_frame(original: pd.DataFrame, flagged: pd.DataFrame) -> pd.DataFrame:
-    """Original rows (that passed the rules) under their own headers, plus sla_status and hours_overdue."""
-    out = original.loc[flagged.index].copy()
-    out["sla_status"] = flagged["sla_status"]
-    out["hours_overdue"] = flagged["hours_overdue"].round(1)
+def location_repeats(
+    df: pd.DataFrame,
+    as_of: pd.Timestamp,
+    window_days: int = 30,
+    min_count: int = 3,
+    lift: float = 2.0,
+) -> tuple[pd.DataFrame, pd.Series]:
+    """Find category + location pairs with unusually many items in the window up to the as-of date.
+
+    A pair is flagged when it has at least `min_count` items AND at least `lift` times the
+    category's typical count (median across the locations where that category appears).
+    Returns the table of flagged pairs and a True/False flag for every row of df.
+    """
+    if "location" not in df:
+        raise ValueError("location not mapped")
+    columns = ["category", "location", "items_in_window", "typical_for_category", "times_typical"]
+    start = as_of - pd.Timedelta(days=window_days)
+    in_window = (df["created_at"] > start) & (df["created_at"] <= as_of) & (df["location"] != "(blank)")
+    rows = df[in_window]
+    flags = pd.Series(False, index=df.index)
+    if rows.empty:
+        return pd.DataFrame(columns=columns), flags
+
+    counts = rows.groupby(["category", "location"]).size().rename("items_in_window").reset_index()
+    counts["items_in_window"] = counts["items_in_window"].astype(int)
+    typical = counts.groupby("category")["items_in_window"].median().rename("typical_for_category")
+    counts = counts.merge(typical, on="category")
+    counts["times_typical"] = (counts["items_in_window"] / counts["typical_for_category"]).round(1)
+    hit = (counts["items_in_window"] >= min_count) & (
+        counts["items_in_window"] >= lift * counts["typical_for_category"]
+    )
+    table = counts[hit].copy()
+    table["typical_for_category"] = table["typical_for_category"].round(1)
+    table = table.sort_values(
+        ["items_in_window", "times_typical", "category", "location"],
+        ascending=[False, False, True, True],
+        kind="stable",
+    )[columns].reset_index(drop=True)
+
+    flagged_pairs = set(zip(table["category"], table["location"]))
+    pair = pd.Series(list(zip(rows["category"], rows["location"])), index=rows.index)
+    flags.loc[rows.index] = pair.map(lambda p: p in flagged_pairs).astype(bool)
+    return table, flags
+
+
+def distinct_locations(df: pd.DataFrame) -> int:
+    return int(df.loc[df["location"] != "(blank)", "location"].nunique())
+
+
+def download_frame(original: pd.DataFrame, index: pd.Index, extra: dict[str, pd.Series]) -> pd.DataFrame:
+    """Original rows (by index) under their own headers, with extra result columns appended in order."""
+    out = original.loc[index].copy()
+    for name, values in extra.items():
+        out[name] = values.reindex(index)
     return out
 
 

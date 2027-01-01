@@ -66,6 +66,9 @@ for col, field in zip(cols, logic.FIELDS):
 with st.expander("Advanced settings"):
     dayfirst = st.checkbox("Dates are day-first (dd/mm/yyyy)", value=False)
     at_risk_pct = st.slider("Flag as at risk after this share of the SLA (%)", 50, 95, 75)
+    window_days = int(st.number_input("Repeat window (days)", min_value=7, max_value=180, value=30, step=1))
+    min_count = int(st.number_input("Minimum items for a repeat", min_value=2, max_value=50, value=3, step=1))
+    lift = st.slider("Flag a location at this many times the category's typical count", 1.0, 5.0, 2.0, step=0.5)
 
 try:
     clean, skipped = logic.prepare(raw, mapping, dayfirst=dayfirst)
@@ -92,40 +95,66 @@ with st.expander("SLA by category (optional)"):
     )
     overrides = dict(zip(edited["category"], edited["sla_hours"]))
 
-if mapping["closed_at"] is None:
-    st.info("Map a closed date column to see the delay view.")
-    st.stop()
-
-flagged, after_as_of = logic.flag_sla(clean, as_of, default_sla, overrides, at_risk_pct / 100)
-
+after_as_of = int((clean["created_at"] > as_of).sum())
 notes = [f"{n} rows skipped ({reason.replace('_', ' ')})" for reason, n in skipped.items() if n]
 if after_as_of:
     notes.append(f"{after_as_of} rows created after the as-of date left out")
 if notes:
     st.caption("; ".join(notes) + ".")
-if flagged.empty:
+in_scope = clean[clean["created_at"] <= as_of]
+if in_scope.empty:
     st.warning("No items were created on or before the as-of date.")
     st.stop()
 
+extra = {}
+
 # ---------- 4. Delay view ----------
 st.subheader("Delay view")
-counts = logic.status_counts(flagged)
-tiles = st.columns(len(counts))
-for tile, (status, n) in zip(tiles, counts.items()):
-    tile.metric(status, f"{n:,}")
-st.caption("On track, At risk and Breached are open items. Met and Missed are closed items.")
+if mapping["closed_at"] is None:
+    st.info("Map a closed date column to see the delay view.")
+else:
+    flagged, _ = logic.flag_sla(clean, as_of, default_sla, overrides, at_risk_pct / 100)
+    counts = logic.status_counts(flagged)
+    tiles = st.columns(len(counts))
+    for tile, (status, n) in zip(tiles, counts.items()):
+        tile.metric(status, f"{n:,}")
+    st.caption("On track, At risk and Breached are open items. Met and Missed are closed items.")
 
-st.markdown("**Breached and at-risk items** (most overdue first; negative hours = time left)")
-st.dataframe(logic.overdue_table(flagged), hide_index=True, use_container_width=True)
+    st.markdown("**Breached and at-risk items** (most overdue first; negative hours = time left)")
+    st.dataframe(logic.overdue_table(flagged), hide_index=True, use_container_width=True)
 
-st.markdown("**Median time to close by category** (closed items, hours)")
-medians = logic.median_closure_by_category(flagged)
-st.dataframe(medians, hide_index=True, use_container_width=True)
-st.bar_chart(medians.set_index("category")["median_hours"])
+    st.markdown("**Median time to close by category** (closed items, hours)")
+    medians = logic.median_closure_by_category(flagged)
+    st.dataframe(medians, hide_index=True, use_container_width=True)
+    st.bar_chart(medians.set_index("category")["median_hours"])
+    extra["sla_status"] = flagged["sla_status"]
+    extra["hours_overdue"] = flagged["hours_overdue"].round(1)
 
-st.download_button(
-    "Download results (CSV)",
-    data=logic.to_safe_csv(logic.download_frame(raw, flagged)),
-    file_name="ops_tracker_flags.csv",
-    mime="text/csv",
-)
+# ---------- 5. Repeat problems by location ----------
+st.subheader("Repeat problems by location")
+if mapping["location"] is None:
+    st.info("Map a location column to see repeat problems by location.")
+else:
+    n_locations = logic.distinct_locations(clean)
+    caption = (
+        f"{n_locations} distinct locations. Counts cover the {window_days} days up to {as_of_date:%d %b %Y}. "
+        f"A location is listed when it has at least {min_count} items of a category and at least "
+        f"{lift:g} times that category's typical count across locations."
+    )
+    if n_locations < 10:
+        caption += " With few locations, most pairs have many items, so 'times typical' shows which ones stand out."
+    st.caption(caption)
+    repeats, repeat_flags = logic.location_repeats(clean, as_of, window_days, min_count, lift)
+    if repeats.empty:
+        st.success("No location stands out for any category in this window.")
+    else:
+        st.dataframe(repeats, hide_index=True, use_container_width=True)
+    extra["location_repeat"] = repeat_flags
+
+if extra:
+    st.download_button(
+        "Download results (CSV)",
+        data=logic.to_safe_csv(logic.download_frame(raw, in_scope.index, extra)),
+        file_name="ops_tracker_flags.csv",
+        mime="text/csv",
+    )
